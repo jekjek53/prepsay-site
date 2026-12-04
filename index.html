@@ -176,6 +176,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 .rev-name{font-weight:650;color:var(--ink);font-size:15px}
 .rev-role{font-size:13px;color:var(--muted)}
 .rev-tag{position:absolute;top:18px;right:18px;font-size:11.5px;font-weight:650;color:var(--muted);background:#F1F4F9;border-radius:999px;padding:3px 9px}
+.rev-real{border:2px solid var(--blue);box-shadow:0 6px 16px rgba(29,95,219,.12)}
+.rev-real .rev-tag{color:var(--blue);background:var(--mist)}
 .rev-dots{display:flex;gap:7px;justify-content:center;margin-top:4px}
 .rev-dots i{width:7px;height:7px;border-radius:99px;background:var(--line2);transition:width .2s,background .2s}
 .rev-dots i.on{width:22px;background:var(--blue)}
@@ -418,7 +420,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         <div class="sec-head" style="margin-bottom:0">
           <div class="eyebrow">Как это бывает</div>
           <h2>Истории подготовки с PrepSay</h2>
-          <p class="rev-note">Типичные сценарии того, как люди готовятся с PrepSay. Отзывы первых пользователей появятся здесь совсем скоро.</p>
+          <p class="rev-note">Карточки с пометкой «Пример» — типичные сценарии подготовки с PrepSay. Настоящие отзывы помечены «Отзыв клиента» и публикуются с согласия авторов.</p>
         </div>
         <div class="rev-nav">
           <button class="rev-btn" type="button" id="revPrev" aria-label="Предыдущая история"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -427,6 +429,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
       </div>
       <div class="rev-viewport">
         <div class="rev-track" id="revTrack" role="list" tabindex="0" aria-label="Истории подготовки, прокрутка вбок">
+        <article class="rev rev-real" role="listitem">
+          <span class="rev-tag">Отзыв клиента</span>
+          <p class="rev-q">Уже 30 минут встречи с карьерным консультантом окупили вложения. Я поняла куда мне дальше двигаться. Это было озарение! Спасибо Татьяна Александровна! Вы, как врач знаете куда нажать и где погладить )) Рекомендую всем.</p>
+          <div class="rev-who"><div class="rev-ava" style="background:var(--hero)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 5 4 5-7 5 7 5-4-2 12H4L2 7z"/><path d="M4 21h16"/></svg></div><div><div class="rev-name">Клиентка VIP «Руководитель»</div><div class="rev-role"><a href="#vip" style="color:inherit">Встреча с карьерным консультантом</a></div></div></div>
+        </article>
         <article class="rev" role="listitem">
           <span class="rev-tag">Пример</span>
           <p class="rev-q">В вакансии на первом месте были тендеры и amoCRM, а у меня это пряталось в середине резюме. PrepSay вытащил их наверх и переписал формулировки под требования. Ничего не придумал — только мои факты, просто правильно расставленные. Отправила в тот же вечер.</p>

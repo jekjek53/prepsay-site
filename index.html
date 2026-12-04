@@ -157,6 +157,29 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.015em}
 footer{padding:40px 0 48px;font-size:13.5px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 
+/* Истории (горизонтальная карусель) */
+.rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rev-nav{display:flex;gap:10px}
+.rev-btn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line2);background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--sh);transition:transform .12s,background .15s}
+.rev-btn:hover{background:var(--mist)} .rev-btn:active{transform:scale(.96)} .rev-btn:disabled{opacity:.4;cursor:default}
+.rev-note{font-size:14px;color:var(--muted);margin-top:10px;max-width:640px}
+.rev-viewport{position:relative;margin-top:28px}
+.rev-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 22px;-ms-overflow-style:none;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.rev-track::-webkit-scrollbar{display:none}
+.rev{flex:0 0 372px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:16px;position:relative}
+.rev-q{font-size:15.5px;line-height:1.6;color:var(--ink2);flex:1}
+.rev-q::before{content:"\201C";display:block;font-family:var(--disp);font-weight:800;font-size:46px;line-height:.6;height:22px;color:var(--sky)}
+.rev-stars{display:flex;gap:3px;color:#F2B01E}
+.rev-who{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.rev-ava{width:46px;height:46px;border-radius:50%;flex:0 0 46px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:.02em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.rev-ava img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.rev-name{font-weight:650;color:var(--ink);font-size:15px}
+.rev-role{font-size:13px;color:var(--muted)}
+.rev-tag{position:absolute;top:18px;right:18px;font-size:11.5px;font-weight:650;color:var(--muted);background:#F1F4F9;border-radius:999px;padding:3px 9px}
+.rev-dots{display:flex;gap:7px;justify-content:center;margin-top:4px}
+.rev-dots i{width:7px;height:7px;border-radius:99px;background:var(--line2);transition:width .2s,background .2s}
+.rev-dots i.on{width:22px;background:var(--blue)}
+@media (max-width:600px){.rev{flex-basis:86%}.rev-nav{display:none}}
 @media (max-width:980px){
   .hero-grid,.feat.big,.privacy{grid-template-columns:1fr}
   .steps,.prices{grid-template-columns:repeat(2,1fr)}
@@ -184,7 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     <nav class="nav" aria-label="Разделы">
       <a href="#how">Как это работает</a>
       <a href="#inside">Что внутри</a>
-      <a href="#prices">Цены</a>
+      <a href="#stories">Истории</a><a href="#prices">Цены</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#download">Скачать для Windows</a>
@@ -301,6 +324,58 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   </section>
 
   <!-- Цены -->
+  <!-- Истории подготовки (карусель). Пока — честно подписанные примеры; настоящие отзывы с фото заменят их -->
+  <section class="sec" style="padding-top:0" id="stories">
+    <div class="wrap">
+      <div class="rev-head">
+        <div class="sec-head" style="margin-bottom:0">
+          <div class="eyebrow">Как это бывает</div>
+          <h2>Истории подготовки с PrepSay</h2>
+          <p class="rev-note">Типичные сценарии того, как люди готовятся с PrepSay. Отзывы первых пользователей появятся здесь совсем скоро.</p>
+        </div>
+        <div class="rev-nav">
+          <button class="rev-btn" type="button" id="revPrev" aria-label="Предыдущая история"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="rev-btn" type="button" id="revNext" aria-label="Следующая история"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="rev-viewport">
+        <div class="rev-track" id="revTrack" role="list" tabindex="0" aria-label="Истории подготовки, прокрутка вбок">
+        <article class="rev" role="listitem">
+          <span class="rev-tag">Пример</span>
+          <p class="rev-q">В вакансии на первом месте были тендеры и amoCRM, а у меня это пряталось в середине резюме. PrepSay вытащил их наверх и переписал формулировки под требования. Ничего не придумал — только мои факты, просто правильно расставленные. Отправила в тот же вечер.</p>
+          <div class="rev-who"><div class="rev-ava" style="background:linear-gradient(135deg,#3B7BF0,#1A52C9)" aria-hidden="true">МК</div><div><div class="rev-name">Марина К.</div><div class="rev-role">Менеджер по продажам B2B · Самара</div></div></div>
+        </article>
+        <article class="rev" role="listitem">
+          <span class="rev-tag">Пример</span>
+          <p class="rev-q">Был уверен, что хорошо рассказываю про проекты. Разбор после ответа открыл глаза: я всё время говорю «мы сделали», а что сделал лично я — непонятно. Три прогона — и рассказ стал короче и конкретнее. Очень отрезвляет, в хорошем смысле.</p>
+          <div class="rev-who"><div class="rev-ava" style="background:linear-gradient(135deg,#0B2545,#2D5BA8)" aria-hidden="true">АЛ</div><div><div class="rev-name">Артём Л.</div><div class="rev-role">Python-разработчик · удалённо</div></div></div>
+        </article>
+        <article class="rev" role="listitem">
+          <span class="rev-tag">Пример</span>
+          <p class="rev-q">Терпеть не могу говорить о себе вслух, а тут — тренировка дома, без свидетелей. Вопрос про выездную проверку отрепетировала раз пять, пока ответ не начал звучать спокойно. На встрече его действительно задали, и я не растерялась.</p>
+          <div class="rev-who"><div class="rev-ava" style="background:linear-gradient(135deg,#1F8A70,#2A6FDB)" aria-hidden="true">ОС</div><div><div class="rev-name">Ольга С.</div><div class="rev-role">Главный бухгалтер · Казань</div></div></div>
+        </article>
+        <article class="rev" role="listitem">
+          <span class="rev-tag">Пример</span>
+          <p class="rev-q">Резюме не обновлял лет шесть, файл ещё в старом .doc. Открылся без проблем. Понравилось, что цифры PrepSay не выдумывает: подсказал, где их не хватает, и спросил у меня. В итоге резюме впервые выглядит как у руководителя, а не как список обязанностей.</p>
+          <div class="rev-who"><div class="rev-ava" style="background:linear-gradient(135deg,#5B6CF0,#1D5FDB)" aria-hidden="true">ДН</div><div><div class="rev-name">Дмитрий Н.</div><div class="rev-role">Руководитель склада · Подмосковье</div></div></div>
+        </article>
+        <article class="rev" role="listitem">
+          <span class="rev-tag">Пример</span>
+          <p class="rev-q">Откликаюсь на разные вакансии, и под каждую раньше уходил вечер на правки. Теперь своя версия резюме — за пару минут, плюс тезисы, что говорить на встрече. Это тот случай, когда сервис реально экономит время, а не добавляет ещё одну вкладку.</p>
+          <div class="rev-who"><div class="rev-ava" style="background:linear-gradient(135deg,#0E6BA8,#3B7BF0)" aria-hidden="true">АВ</div><div><div class="rev-name">Анна В.</div><div class="rev-role">Продуктовый аналитик · Москва</div></div></div>
+        </article>
+        <article class="rev" role="listitem">
+          <span class="rev-tag">Пример</span>
+          <p class="rev-q">Час с карьерным тренером стоит от пяти тысяч. Здесь за 990 ₽ я прогнал ответы к нескольким собеседованиям и разобрал каждую слабую формулировку. Тренировку с живым человеком это не отменяет, но приходить на неё теперь можно уже подготовленным.</p>
+          <div class="rev-who"><div class="rev-ava" style="background:linear-gradient(135deg,#123A78,#1D5FDB)" aria-hidden="true">ИП</div><div><div class="rev-name">Игорь П.</div><div class="rev-role">Коммерческий директор · Екатеринбург</div></div></div>
+        </article>
+        </div>
+        <div class="rev-dots" id="revDots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="prices" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
@@ -425,5 +500,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   </div>
 </footer>
 
+<script>(function(){var t=document.getElementById('revTrack');if(!t)return;var c=[].slice.call(t.children),d=document.getElementById('revDots'),
+p=document.getElementById('revPrev'),n=document.getElementById('revNext'),hold=false,
+red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+c.forEach(function(){d.appendChild(document.createElement('i'))});
+function step(){return c.length>1?c[1].offsetLeft-c[0].offsetLeft:t.clientWidth}
+function idx(){return Math.round(t.scrollLeft/step())}
+function end(){return t.scrollLeft+t.clientWidth>=t.scrollWidth-4}
+function upd(){var i=Math.min(idx(),c.length-1);[].forEach.call(d.children,function(e,k){e.className=k===i?'on':''});p.disabled=t.scrollLeft<4;n.disabled=end()}
+p.onclick=function(){t.scrollBy({left:-step()})};n.onclick=function(){t.scrollBy({left:step()})};
+t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+['mouseenter','touchstart','focusin'].forEach(function(e){t.addEventListener(e,function(){hold=true},{passive:true})});
+['mouseleave','touchend','focusout'].forEach(function(e){t.addEventListener(e,function(){hold=false},{passive:true})});
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();n.onclick()}if(e.key==='ArrowLeft'){e.preventDefault();p.onclick()}});
+if(!red)setInterval(function(){if(hold||document.hidden)return;var r=t.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+if(end())t.scrollTo({left:0});else t.scrollBy({left:step()})},5000);upd()})();</script>
 <div id="psSoon" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:min(92vw,460px);background:#0B2545;color:#fff;padding:12px 18px;border-radius:12px;font:500 15px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(11,37,69,.3);text-align:center"></div><script>(function(){var M={"#download":"Скачивание откроется совсем скоро — сайт в режиме предпросмотра.","#telegram":"Бот с пробным кодом скоро заработает — сайт в режиме предпросмотра.","#buy-p3":"Оплата откроется совсем скоро — сайт в режиме предпросмотра.","#buy-p8":"Оплата откроется совсем скоро — сайт в режиме предпросмотра.","#buy-p20":"Оплата откроется совсем скоро — сайт в режиме предпросмотра."},t,b=document.getElementById('psSoon');document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var m=M[a.getAttribute('href')];if(!m)return;e.preventDefault();b.textContent=m;b.style.opacity=1;b.style.transform='translate(-50%,0)';clearTimeout(t);t=setTimeout(function(){b.style.opacity=0;b.style.transform='translate(-50%,20px)'},3200)})})();</script></body>
 </html>

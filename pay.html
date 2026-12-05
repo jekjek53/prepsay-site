@@ -41,6 +41,13 @@ th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font:700 
 td{border:1px solid var(--line2);padding:10px 12px;vertical-align:top}
 tr:nth-child(even) td{background:var(--bg)}
 .fine{color:var(--muted);font-size:13px}
+details.pay-box{border:1px solid var(--line2);border-radius:14px;background:#fff;padding:0 16px;margin:10px 0}
+details.pay-box summary{cursor:pointer;font-weight:600;padding:13px 0;list-style:none}
+details.pay-box summary::-webkit-details-marker{display:none}
+details.pay-box summary::before{content:"+ ";color:var(--blue);font-weight:700}
+details.pay-box[open] summary::before{content:"\2212 "}
+.pay-inner{text-align:center;padding:4px 0 18px}
+.pay-inner img{width:210px;height:210px;background:#fff}
 footer{padding:26px 0 46px;font-size:13.5px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
 @media (max-width:640px){article{padding:28px 22px}h1{font-size:22px}}
@@ -69,7 +76,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
 <tr id="vip"><td>VIP «Руководитель»</td><td>35 000 ₽</td><td>До 60 дней: две встречи с карьерным коучем, разбор записи тренировки экспертом, усиленная модель, суфлёр на собеседовании (Windows). Оплата — только после короткого разговора с автором.</td></tr>
 </table>
 
-<h2>Реквизиты для оплаты</h2>
+<h2>Оплата по QR (СБП) — мгновенно, без набора реквизитов</h2>
+<p>Нажмите на пакет: раскроется QR-код. Отсканируйте его камерой из приложения вашего банка — банк откроется сразу на экране платежа с готовой суммой и получателем. Подтвердите перевод — деньги приходят на счёт мгновенно, чек формируется автоматически.</p>
+<details class="pay-box"><summary>«3 собеседования» — 490 ₽</summary><div class="pay-inner"><p class="small muted">QR для оплаты появится здесь сразу после подключения приёма платежей СБП в Т-Банке (заявка подана, срок до 7 дней). Пока платите по реквизитам ниже — они работают уже сейчас, чек и код отправлю тем же порядком.</p></div></details>
+<details class="pay-box"><summary>«8 собеседований» — 990 ₽</summary><div class="pay-inner"><p class="small muted">QR для оплаты появится здесь сразу после подключения приёма платежей СБП в Т-Банке (заявка подана, срок до 7 дней). Пока платите по реквизитам ниже — они работают уже сейчас, чек и код отправлю тем же порядком.</p></div></details>
+<details class="pay-box"><summary>«20 собеседований» Plus — 2 190 ₽</summary><div class="pay-inner"><p class="small muted">QR для оплаты появится здесь сразу после подключения приёма платежей СБП в Т-Банке (заявка подана, срок до 7 дней). Пока платите по реквизитам ниже — они работают уже сейчас, чек и код отправлю тем же порядком.</p></div></details>
+<p class="fine">VIP «Руководитель» (35 000 ₽) — оплата после короткого разговора с автором: сумму и ссылку пришлю лично.</p>
+
+<h2>Реквизиты для оплаты (если удобнее перевести вручную)</h2>
 <p>Получатель: <b>Чернявский Евгений Евгеньевич</b> (самозанятый, ИНН 631221761402)<br>
 Счёт: <b>40817810500012958641</b><br>
 Банк: АО «ТБанк» (Т-Банк), БИК 044525974<br>
@@ -77,7 +91,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
 
 <h2>Как получить код активации</h2>
 <ul>
-<li>Оплатите выбранный пакет по реквизитам и сохраните подтверждение перевода.</li>
+<li>Оплатите выбранный пакет по QR или по реквизитам и сохраните подтверждение перевода.</li>
 <li>Если Telegram у вас открывается — напишите в бот @prepsay_bot: «оплатил(а)», название пакета и адрес электронной почты. Чек самозанятого (НПД) придёт на почту, код активации — в этот же чат.</li>
 <li>Если Telegram не открывается (в РФ доступ ограничен) — сообщите об оплате по электронной почте, адрес связи указан в этой строке после подключения: писать автору письмо с названием пакета и адресом для чека.</li>
 <li>Я проверяю зачисление и отправляю чек и код. Код вводится в приложении: «Настройки» → «Доступ».</li>

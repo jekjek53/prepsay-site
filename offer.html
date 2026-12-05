@@ -41,6 +41,13 @@ th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font:700 
 td{border:1px solid var(--line2);padding:10px 12px;vertical-align:top}
 tr:nth-child(even) td{background:var(--bg)}
 .fine{color:var(--muted);font-size:13px}
+details.pay-box{border:1px solid var(--line2);border-radius:14px;background:#fff;padding:0 16px;margin:10px 0}
+details.pay-box summary{cursor:pointer;font-weight:600;padding:13px 0;list-style:none}
+details.pay-box summary::-webkit-details-marker{display:none}
+details.pay-box summary::before{content:"+ ";color:var(--blue);font-weight:700}
+details.pay-box[open] summary::before{content:"\2212 "}
+.pay-inner{text-align:center;padding:4px 0 18px}
+.pay-inner img{width:210px;height:210px;background:#fff}
 footer{padding:26px 0 46px;font-size:13.5px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
 @media (max-width:640px){article{padding:28px 22px}h1{font-size:22px}}

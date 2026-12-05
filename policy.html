@@ -41,6 +41,13 @@ th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font:700 
 td{border:1px solid var(--line2);padding:10px 12px;vertical-align:top}
 tr:nth-child(even) td{background:var(--bg)}
 .fine{color:var(--muted);font-size:13px}
+details.pay-box{border:1px solid var(--line2);border-radius:14px;background:#fff;padding:0 16px;margin:10px 0}
+details.pay-box summary{cursor:pointer;font-weight:600;padding:13px 0;list-style:none}
+details.pay-box summary::-webkit-details-marker{display:none}
+details.pay-box summary::before{content:"+ ";color:var(--blue);font-weight:700}
+details.pay-box[open] summary::before{content:"\2212 "}
+.pay-inner{text-align:center;padding:4px 0 18px}
+.pay-inner img{width:210px;height:210px;background:#fff}
 footer{padding:26px 0 46px;font-size:13.5px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
 @media (max-width:640px){article{padding:28px 22px}h1{font-size:22px}}
@@ -82,6 +89,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
 <li>идентификатор устройства — для привязки ключа доступа;</li>
 <li>звук тренировок в режиме распознавания речи; для тарифа «Руководитель» — запись тренировки (не реального собеседования), передаваемая коучу и эксперту только по отдельному согласию;</li>
 <li>технические метаданные шлюза: тариф, остаток объёма, расход в рублях, дата и время обращения, устройства;</li>
+<li>события работы приложения: факт запуска и длительность тренировок и звонков — без содержания материалов;</li>
 <li>обезличенные данные посещения сайта (при подключении систем веб-аналитики).</li>
 </ul>
 <p>Оператор не обрабатывает специальные категории персональных данных. Голосовые записи используются исключительно для преобразования речи в текст, а не для установления личности, поэтому биометрическими персональными данными не являются.</p>
@@ -96,7 +104,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
 <h2>5. Где хранятся данные</h2>
 <ul>
 <li>приложение: резюме, вакансии, конфигурация и записи хранятся локально на компьютере пользователя;</li>
-<li>облачный шлюз (сервер в РФ): содержание запросов и аудио не записывается — запросы передаются провайдеру моделей напрямую; в базе шлюза хранятся только технические метаданные (лицензии, устройства, расход) в течение не более 12 месяцев;</li>
+<li>облачный шлюз (сервер в РФ): содержание запросов и аудио не записывается — запросы передаются провайдеру моделей напрямую; в базе шлюза хранятся только технические метаданные (лицензии, устройства, расход) в течение не более 12 месяцев; события работы приложения хранятся не более 90 дней;</li>
 <li>бот: переписка хранится в инфраструктуре Telegram; учётные записи (статус пробного доступа, выданные коды) — на сервере в РФ;</li>
 <li>чеки формируются в приложении «Мой налог» (ФНС России);</li>
 <li>факты согласий (идентификатор, дата, версия текста) хранятся весь срок обработки и не менее одного года после его окончания.</li>
@@ -152,5 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
     <span><a href="pay.html">Оплата</a> · <a href="policy.html">Политика данных</a> · <a href="offer.html">Оферта</a> · <a href="index.html">Главная</a></span>
   </div>
 </footer>
+<script>(function(){var h=(location.hash||"").replace("#",""),d=h&&document.querySelector("details.pay-box#"+h);
+if(d){d.open=true;setTimeout(function(){d.scrollIntoView({behavior:"smooth",block:"center"})},60)}})();</script>
 </body>
 </html>

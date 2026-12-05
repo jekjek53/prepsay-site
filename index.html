@@ -649,5 +649,19 @@ requestAnimationFrame(function(){sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/
 [].forEach.call(document.querySelectorAll('.shot'),function(s){var i=s.querySelector('img');if(!i)return;s.classList.add('zoomable');s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-label','Увеличить: '+(i.alt||'снимок экрана'));
 s.addEventListener('click',function(){open(i.src,i.alt,s)});s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i.src,i.alt,s)}})});
 lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close()})})();</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114902431', 'ym');
+
+    ym(114902431, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114902431" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<script>(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.html"]');if(a&&window.ym){ym(114902431,'reachGoal','go_pay')}},true)})();</script>
 <div id="psSoon" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:min(92vw,460px);background:#0B2545;color:#fff;padding:12px 18px;border-radius:12px;font:500 15px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(11,37,69,.3);text-align:center"></div><script>(function(){var M={"#download":"Скачивание откроется совсем скоро — сайт в режиме предпросмотра."},t,b=document.getElementById('psSoon');document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var m=M[a.getAttribute('href')];if(!m)return;e.preventDefault();b.textContent=m;b.style.opacity=1;b.style.transform='translate(-50%,0)';clearTimeout(t);t=setTimeout(function(){b.style.opacity=0;b.style.transform='translate(-50%,20px)'},3200)})})();</script></body>
 </html>

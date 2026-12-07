@@ -134,5 +134,19 @@ if(/pay\.html$/.test(location.pathname)&&window.ym){ym(114902431,'reachGoal','pa
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114902431" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(location.search);
+    if (p.get("InvId")) {
+      var box = document.querySelector("article") || document.body;
+      var note = document.createElement("div");
+      note.style.cssText = "background:#FFF6E8;border:1px solid #E8C48A;border-radius:12px;padding:14px 18px;margin:18px 0;font-size:15px;line-height:1.5";
+      note.innerHTML = "<strong>Оплата не завершена.</strong> Деньги не списаны — можно попробовать ещё раз. Если платёж был отправлен, а этот экран появился по ошибке, напишите автору в бот @prepsay_bot — проверю платёж вручную.";
+      box.insertBefore(note, box.firstChild);
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

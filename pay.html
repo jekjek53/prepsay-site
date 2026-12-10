@@ -89,12 +89,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
 <tr><td>VIP «Руководитель»</td><td>35 000 ₽</td><td>До 60 дней: две встречи с карьерным коучем, разбор записи тренировки экспертом, разбор ваших вакансий (приоритеты и подача), усиленная модель, суфлёр на собеседовании (Windows). Оплата — только после короткого разговора с автором.</td></tr>
 </table></div>
 
-<h2>Оплата — СБП или картой, код приходит сразу</h2>
+<h2>Оплата по QR — в одном окне, сумма уже в банке</h2>
 <p>Нажмите на пакет: раскроется QR-код. Отсканируйте его камерой из приложения вашего банка — банк откроется сразу на экране платежа с готовой суммой и получателем. Подтвердите перевод — деньги приходят на счёт мгновенно, чек формируется автоматически.</p>
 <p>Оплата проходит в вашем банковском приложении: деньги идут напрямую по СБП, данные банковских карт PrepSay не запрашивает и не хранит. Чек автоматически придёт на почту, которую вы укажете при подтверждении оплаты.</p>
-<details class="pay-box" id="p3"><summary>«3 собеседования» — 490 ₽</summary><div class="pay-inner"><p style="margin:0 0 10px">Два касания: приложение банка откроется уже с суммой 490 ₽ — останется нажать «Оплатить». Работает и СБП, и карта любого банка.</p><a href="https://app.prepsay.ru/api/yookassa/pay?plan=p3" style="display:inline-block;background:#1D5FDB;color:#fff;border-radius:10px;padding:12px 22px;font-weight:600;text-decoration:none;margin:2px 10px 8px 0">Оплатить 490 ₽ — СБП или картой</a><a href="https://app.prepsay.ru/api/yookassa/pay?plan=p3&amp;sbp=1" style="display:inline-block;background:#fff;color:#1D5FDB;border:1.5px solid #1D5FDB;border-radius:10px;padding:11px 18px;font-weight:600;text-decoration:none">Оплатить по СБП — QR банка</a><p class="small muted" style="margin-top:12px">Код доступа появится на странице оплаты сразу после зачисления; кнопка «Получить код в боте» пришлёт его сообщением. Активация — в <a href="https://app.prepsay.ru/?cabinet">кабинете</a>. Оплата не открылась? Резервный перевод — в блоке «Другая сумма» ниже.</p></div></details>
-<details class="pay-box" id="p8"><summary>«8 собеседований» — 990 ₽</summary><div class="pay-inner"><p style="margin:0 0 10px">Два касания: приложение банка откроется уже с суммой 990 ₽ — останется нажать «Оплатить». Работает и СБП, и карта любого банка.</p><a href="https://app.prepsay.ru/api/yookassa/pay?plan=p8" style="display:inline-block;background:#1D5FDB;color:#fff;border-radius:10px;padding:12px 22px;font-weight:600;text-decoration:none;margin:2px 10px 8px 0">Оплатить 990 ₽ — СБП или картой</a><a href="https://app.prepsay.ru/api/yookassa/pay?plan=p8&amp;sbp=1" style="display:inline-block;background:#fff;color:#1D5FDB;border:1.5px solid #1D5FDB;border-radius:10px;padding:11px 18px;font-weight:600;text-decoration:none">Оплатить по СБП — QR банка</a><p class="small muted" style="margin-top:12px">Код доступа появится на странице оплаты сразу после зачисления; кнопка «Получить код в боте» пришлёт его сообщением. Активация — в <a href="https://app.prepsay.ru/?cabinet">кабинете</a>. Оплата не открылась? Резервный перевод — в блоке «Другая сумма» ниже.</p></div></details>
-<details class="pay-box" id="p20"><summary>«20 собеседований» Plus — 2 190 ₽</summary><div class="pay-inner"><p style="margin:0 0 10px">Два касания: приложение банка откроется уже с суммой 2 190 ₽ — останется нажать «Оплатить». Работает и СБП, и карта любого банка.</p><a href="https://app.prepsay.ru/api/yookassa/pay?plan=p20" style="display:inline-block;background:#1D5FDB;color:#fff;border-radius:10px;padding:12px 22px;font-weight:600;text-decoration:none;margin:2px 10px 8px 0">Оплатить 2 190 ₽ — СБП или картой</a><a href="https://app.prepsay.ru/api/yookassa/pay?plan=p20&amp;sbp=1" style="display:inline-block;background:#fff;color:#1D5FDB;border:1.5px solid #1D5FDB;border-radius:10px;padding:11px 18px;font-weight:600;text-decoration:none">Оплатить по СБП — QR банка</a><p class="small muted" style="margin-top:12px">Код доступа появится на странице оплаты сразу после зачисления; кнопка «Получить код в боте» пришлёт его сообщением. Активация — в <a href="https://app.prepsay.ru/?cabinet">кабинете</a>. Оплата не открылась? Резервный перевод — в блоке «Другая сумма» ниже.</p></div></details>
+<details class="pay-box" id="p3"><summary>«3 собеседования» — 490 ₽</summary><div class="pay-inner"><p style="margin:0 0 12px">Одно окно: нажимаете — появляется QR, приложение банка откроется уже с суммой 490 ₽, останется нажать «Оплатить». Код доступа появится в этом же окне.</p><button onclick="payModal('p3', 490, '«3 собеседования»')" style="display:inline-block;background:#1D5FDB;color:#fff;border:none;border-radius:10px;padding:13px 24px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;margin:2px 0 8px">Оплатить 490 ₽ — СБП по QR</button><p class="small muted" style="margin-top:12px">СБП — оплата из приложения любого банка, без комиссии получателю. QR-перевод и реквизиты остаются ниже как запасной способ.</p></div></details>
+<details class="pay-box" id="p8"><summary>«8 собеседований» — 990 ₽</summary><div class="pay-inner"><p style="margin:0 0 12px">Одно окно: нажимаете — появляется QR, приложение банка откроется уже с суммой 990 ₽, останется нажать «Оплатить». Код доступа появится в этом же окне.</p><button onclick="payModal('p8', 990, '«8 собеседований»')" style="display:inline-block;background:#1D5FDB;color:#fff;border:none;border-radius:10px;padding:13px 24px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;margin:2px 0 8px">Оплатить 990 ₽ — СБП по QR</button><p class="small muted" style="margin-top:12px">СБП — оплата из приложения любого банка, без комиссии получателю. QR-перевод и реквизиты остаются ниже как запасной способ.</p></div></details>
+<details class="pay-box" id="p20"><summary>«20 собеседований» Plus — 2 190 ₽</summary><div class="pay-inner"><p style="margin:0 0 12px">Одно окно: нажимаете — появляется QR, приложение банка откроется уже с суммой 2 190 ₽, останется нажать «Оплатить». Код доступа появится в этом же окне.</p><button onclick="payModal('p20', 2190, '«20 собеседований» Plus')" style="display:inline-block;background:#1D5FDB;color:#fff;border:none;border-radius:10px;padding:13px 24px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;margin:2px 0 8px">Оплатить 2 190 ₽ — СБП по QR</button><p class="small muted" style="margin-top:12px">СБП — оплата из приложения любого банка, без комиссии получателю. QR-перевод и реквизиты остаются ниже как запасной способ.</p></div></details>
 <details class="pay-box" id="vip"><summary>VIP «Руководитель» — 35 000 ₽</summary><div class="pay-inner"><p style="margin:0 0 10px">VIP включается после короткого разговора с автором: сверим сценарий, задачи и сроки — затем выставлю персональную оплату и пришлю код VIP.</p><a href="https://t.me/prepsay_bot" style="display:inline-block;background:#1D5FDB;color:#fff;border-radius:10px;padding:12px 22px;font-weight:600;text-decoration:none;margin:2px 10px 8px 0">Написать в бот — договориться</a></div></details>
 <details class="pay-box" id="open"><summary>Другая сумма — дозакупка, будущий допакет, предоплата VIP после разговора</summary><div class="pay-inner"><div style="display:flex;gap:16px;align-items:flex-start;margin:14px 0 4px;flex-wrap:wrap"><img src="assets/qr_tbank.png" alt="QR-код: перевод по ссылке в Т-Банке" width="160" height="160" style="border-radius:12px;border:1px solid #e2e8f0;flex:0 0 auto;background:#fff"><div style="flex:1 1 240px;min-width:240px"><p style="margin:0 0 6px;font-weight:700">Резервный перевод: другая сумма — дозакупка, допакет, предоплата VIP</p><p style="margin:0 0 6px" class="small muted">Наведите камеру телефона на QR — откроется перевод «Евгений получит их на счёт в Т‑Банке». Клиенты Т-Банка платят из приложения, остальные — картой любого банка. Проверьте сумму перед отправкой.</p><p style="margin:0" class="small muted">Введите сумму вручную на странице перевода. После оплаты пришлите название пакета и e-mail боту <a href="https://t.me/prepsay_bot">@prepsay_bot</a> — вышлю чек НПД и код активации. Не сканируется? Реквизиты для перевода — ниже.</p></div></div></div></details>
 <p class="fine">Ожидаем подтверждения: после оплаты пришлите название пакета и адрес почты — в бот @prepsay_bot или письмом (кнопка на этой странице). Я проверю зачисление и отправлю код. VIP стартует после короткого разговора с автором.</p>
@@ -150,5 +150,62 @@ if(/pay\.html$/.test(location.pathname)&&window.ym){ym(114902431,'reachGoal','pa
   } catch (e) {}
 })();
 </script>
+
+<!-- v2.14.1: модалка оплаты ЮKassa (QR СБП с суммой, код в этом же окне) -->
+<div id="pm-ov" style="display:none;position:fixed;inset:0;background:rgba(11,37,69,.55);z-index:9999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border-radius:16px;max-width:420px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 60px rgba(11,37,69,.3);position:relative;max-height:92vh;overflow:auto">
+    <button onclick="pmClose()" aria-label="Закрыть" style="position:absolute;top:8px;right:12px;background:none;border:none;font-size:24px;color:#5a6b84;cursor:pointer">&times;</button>
+    <p id="pm-label" style="margin:0 0 2px;font-weight:700;color:#0B2545;font-size:16px"></p>
+    <p id="pm-amount" style="margin:0 0 12px;font-size:32px;font-weight:800;color:#0B2545"></p>
+    <div id="pm-body"><p class="small muted">Создаём платёж…</p></div>
+    <p style="margin:12px 0 0" class="small muted">Вопросы — автору в бот @prepsay_bot</p>
+  </div>
+</div>
+<script>
+var pmTimer=null,pmRef=null;
+function payModal(plan,amount,label){
+  var ov=document.getElementById('pm-ov');
+  document.getElementById('pm-label').textContent=label;
+  document.getElementById('pm-amount').textContent=amount.toLocaleString('ru-RU')+' \u00A0₽'.replace('\u00A0₽',' ₽');
+  document.getElementById('pm-amount').textContent=amount.toLocaleString('ru-RU')+' ₽';
+  document.getElementById('pm-body').innerHTML='<p class="small muted">Создаём платёж…</p>';
+  ov.style.display='flex';
+  fetch('https://app.prepsay.ru/api/yookassa/pay?plan='+encodeURIComponent(plan)+'&sbp=1&format=json')
+    .then(function(r){return r.json().then(function(d){return {s:r.status,d:d};});})
+    .then(function(x){
+      if(!x.s||x.s>=300||!x.d.ok){ throw new Error(x.d.detail||('HTTP '+x.s)); }
+      pmRef=x.d.yk;
+      document.getElementById('pm-body').innerHTML=
+        '<img src="https://app.prepsay.ru'+x.d.qr+'" alt="QR для оплаты СБП" width="240" height="240" style="border:1px solid #e2e8f0;border-radius:12px;background:#fff">'+
+        '<p class="small muted" style="margin:10px 0 4px">Наведите камеру телефона — приложение банка откроется уже с этой суммой. Останется нажать «Оплатить». Код доступа появится в этом окне автоматически.</p>'+
+        '<p class="small muted" id="pm-wait">Ждём оплату…</p>';
+      if(pmTimer) clearInterval(pmTimer);
+      pmTimer=setInterval(pmPoll,3000);
+    })
+    .catch(function(e){
+      document.getElementById('pm-body').innerHTML='<p class="small">Оплата ЮKassa временно недоступна.</p><p class="small muted">Резервный способ — QR-перевод и реквизиты ниже на этой странице.</p>';
+    });
+}
+function pmPoll(){
+  if(!pmRef) return;
+  fetch('https://app.prepsay.ru/api/yookassa/status?yk='+encodeURIComponent(pmRef))
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d&&d.token){
+        if(pmTimer){clearInterval(pmTimer);pmTimer=null;}
+        var code=d.token;
+        document.getElementById('pm-body').insertAdjacentHTML('beforeend',
+          '<p style="margin:16px 0 4px;font-weight:700">Оплата получена — пакет ваш!</p>'+
+          '<div style="background:#F3F6FB;border:1px solid #d7e1f2;border-radius:12px;padding:14px;margin:8px 0"><code style="font-size:19px;letter-spacing:1px;color:#1D5FDB;font-weight:700;user-select:all">'+code+'</code></div>'+
+          '<a href="https://t.me/prepsay_bot?start='+encodeURIComponent(code)+'" style="display:inline-block;background:#1D5FDB;color:#fff;border-radius:10px;padding:11px 18px;font-weight:600;text-decoration:none;margin:4px 0">Получить код в боте</a>'+
+          '<p class="small muted" style="margin:10px 0 0">Активация: <a href="https://app.prepsay.ru/?cabinet">app.prepsay.ru/?cabinet</a> &rarr; «Активировать» &rarr; вставить код (можно всё сообщение целиком).</p>');
+      }
+    })
+    .catch(function(){});
+}
+function pmClose(){document.getElementById('pm-ov').style.display='none';if(pmTimer){clearInterval(pmTimer);pmTimer=null;}}
+document.getElementById('pm-ov').addEventListener('click',function(e){if(e.target===this)pmClose();});
+</script>
+
 </body>
 </html>

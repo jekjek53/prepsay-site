@@ -105,7 +105,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
 Банк: АО «ТБанк» (Т-Банк), БИК 044525974<br>
 Способ: перевод по СБП с любого банка. Для плательщика — до 100 000 ₽ в месяц без комиссии банка.</p>
 
-<h2>Как получить код активации</h2><p>1. Оплатите пакет кнопкой выше — приложение банка откроется уже с суммой, просто «Оплатить».</p><p>2. Код доступа появится на странице оплаты сразу после зачисления — сохраните его.</p><p>3. Кнопка «Получить код в боте» пришлёт код сообщением в бот https://t.me/prepsay_bot — и подсказка: <a href="https://app.prepsay.ru/?cabinet">кабинет</a> → «Активировать» → вставить код (можно всё сообщение целиком).</p><p class="small muted">Платили резервным переводом вручную? Напишите боту «оплатил(а)», название пакета и e-mail — вышлю чек НПД и код. Если Telegram не открывается — через web.telegram.org.</p><h2>Пробный доступ и VIP</h2>
+<h2>Как получить код активации</h2><p>1. Оплатите пакет кнопкой выше — приложение банка откроется уже с суммой, просто «Оплатить».</p><p>2. Код доступа появится на странице оплаты сразу после зачисления — сохраните его.</p><p>3. Электронный чек самозанятого (НПД): укажите e-mail в окне оплаты — чек придёт на него после оплаты; не указали — пришлите e-mail боту <a href="https://t.me/prepsay_bot">@prepsay_bot</a>.</p>
+           <p>4. Кнопка «Получить код в боте» пришлёт код сообщением в бот https://t.me/prepsay_bot — и подсказка: <a href="https://app.prepsay.ru/?cabinet">кабинет</a> → «Активировать» → вставить код (можно всё сообщение целиком).</p><p class="small muted">Платили резервным переводом вручную? Напишите боту «оплатил(а)», название пакета и e-mail — вышлю чек НПД и код. Если Telegram не открывается — через web.telegram.org.</p><h2>Пробный доступ и VIP</h2>
 <ul>
 <li>Пробный доступ (7 дней, ограниченный объём) — бесплатный, выдаётся вручную после короткого вопроса о вашей целевой должности: в боте или письмом на почту.</li>
 <li>VIP «Руководитель» — заявка через бот или почту: автор отвечает лично, обсуждаем задачу и сроки, затем оплата и старт.</li>
@@ -166,6 +167,8 @@ if(/pay\.html$/.test(location.pathname)&&window.ym){ym(114902431,'reachGoal','pa
 .pm-status{display:inline-flex;align-items:center;gap:8px;margin:14px auto 0;padding:8px 14px;border-radius:999px;background:#F3F6FB;font-size:13px;font-weight:600;color:#35507a}
 .pm-status .dot{width:8px;height:8px;border-radius:50%;background:#1D5FDB;animation:pmpulse 1.2s ease-in-out infinite}
 @keyframes pmpulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.pm-email{display:block;width:calc(100% - 8px);max-width:300px;margin:12px auto 0;padding:11px 14px;border:1px solid #E3EAF4;border-radius:12px;font:inherit;font-size:14px;color:#0B2545;background:#fff}
+.pm-email:focus{outline:none;border-color:#1D5FDB}
 .pm-hr{height:1px;background:#EEF2F8;margin:16px -10px 14px}
 .pm-success-title{margin:0 0 0;font-size:16px;font-weight:700;color:#0f7b46}
 .pm-codebox{background:#F3F6FB;border:1px solid #CFDCEF;border-radius:14px;padding:16px;margin:10px 0 4px}
@@ -184,7 +187,7 @@ if(/pay\.html$/.test(location.pathname)&&window.ym){ym(114902431,'reachGoal','pa
   </div>
 </div>
 <script>
-var pmTimer=null,pmRef=null;
+var pmTimer=null,pmRef=null,pmEmail='';
 function pmSet(id,html){document.getElementById(id).innerHTML=html;}
 function payModal(plan,amount,label){
   document.getElementById('pm-label').textContent=label;
@@ -192,14 +195,17 @@ function payModal(plan,amount,label){
   if(pmTimer){clearInterval(pmTimer);pmTimer=null;} pmRef=null;
   pmSet('pm-body','<div class="pm-status"><span class="dot"></span>Создаём платёж…</div>');
   document.getElementById('pm-ov').style.display='flex';
-  fetch('https://app.prepsay.ru/api/yookassa/pay?plan='+encodeURIComponent(plan)+'&sbp=1&format=json')
+  var em=document.getElementById('pm-email'); var emv=em?em.value.trim():''; pmEmail=emv;
+  var emq=emv?'&email='+encodeURIComponent(emv):'';
+  fetch('https://app.prepsay.ru/api/yookassa/pay?plan='+encodeURIComponent(plan)+'&sbp=1&format=json'+emq)
     .then(function(r){return r.json().then(function(d){return {s:r.status,d:d};});})
     .then(function(x){
       if(!x.s||x.s>=300||!x.d.ok){ throw new Error((x.d&&x.d.detail)||('HTTP '+x.s)); }
       pmRef=x.d.yk;
       pmSet('pm-body',
         '<div class="pm-qrwrap"><img src="https://app.prepsay.ru'+x.d.qr+'" alt="QR для оплаты СБП" width="224" height="224"></div>'+
-        '<p class="pm-note">Наведите камеру телефона — приложение банка откроется уже с этой суммой, останется нажать «Оплатить».</p>'+
+        '<input id="pm-email" class="pm-email" type="email" inputmode="email" maxlength="100" placeholder="E-mail для чека (необязательно)">'+
+        '<p class="pm-note">Наведите камеру телефона — приложение банка откроется уже с этой суммой, останется нажать «Оплатить». Электронный чек самозанятого отправим на указанный e-mail после оплаты.</p>'+
         '<div class="pm-status"><span class="dot"></span>Ждём оплату…</div>');
       if(pmTimer) clearInterval(pmTimer);
       pmTimer=setInterval(pmPoll,3000);
@@ -216,11 +222,13 @@ function pmPoll(){
       if(d&&d.token){
         if(pmTimer){clearInterval(pmTimer);pmTimer=null;}
         var code=d.token;
+        var emEsc=(pmEmail||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        var emLine=emEsc?('<p class="pm-note">Чек самозанятого отправим на '+emEsc+'.</p>'):'<p class="pm-note">Чек самозанятого: пришлите свой e-mail боту @prepsay_bot — отправим на него.</p>';
         pmSet('pm-body',
           '<div class="pm-hr"></div>'+
           '<p class="pm-success-title">Оплата получена — пакет ваш!</p>'+
           '<div class="pm-codebox"><code>'+code+'</code></div>'+
-          '<a class="pm-btn" href="https://t.me/prepsay_bot?start='+encodeURIComponent(code)+'">Получить код в боте</a>'+
+          '<a class="pm-btn" href="https://t.me/prepsay_bot?start='+encodeURIComponent(code)+'">Получить код в боте</a>'+emLine+
           '<p class="pm-note">Активация: app.prepsay.ru/?cabinet &rarr; «Активировать» &rarr; вставить код (можно всё сообщение целиком).</p>');
       }
     })

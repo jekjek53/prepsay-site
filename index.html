@@ -502,9 +502,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <ul>
             <li>3 правки резюме</li>
             <li>1 тренировка на 3 вопроса</li>
-            <li>Код приходит в Telegram</li>
+            <li>Код — сразу на сайте</li>
           </ul>
-          <a class="btn" href="https://t.me/prepsay_bot">Получить в Telegram</a>
+          <button type="button" class="btn" style="width:100%" onclick="demoModal()">Получить пробный код</button>
         </div>
         <div class="plan">
           <div class="tag">3 собеседования</div>
@@ -648,7 +648,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         <p>Попробуйте PrepSay бесплатно — прямо в браузере, без установки: три правки резюме и одна тренировка — без оплаты и без привязки карты.</p>
         <div class="cta">
           <a class="btn btn-primary" href="https://app.prepsay.ru">Открыть режим тестирования</a>
-          <a class="btn btn-ghost-light" href="https://t.me/prepsay_bot">Получить пробный код в Telegram</a>
+          <button type="button" class="btn btn-ghost-light" onclick="demoModal()">Получить пробный код</button>
         </div>
         <div style="margin-top:26px; display:flex; align-items:center; gap:18px; justify-content:center; flex-wrap:wrap">
           <div style="background:#FFFFFF; border-radius:14px; padding:12px; line-height:0">
@@ -881,6 +881,43 @@ function vipRequest(){
       pmSet('pm-body','<p class="pm-success-title">Заявка принята</p><p class="pm-note">Автор свяжется с вами по указанному e-mail: обсудим сценарий и пришлём ссылку на оплату.</p>');
     })
     .catch(function(){pmSet('pm-body','<p class="pm-note">Не удалось отправить заявку. Попробуйте ещё раз через минуту.</p>');});
+}
+function demoModal(){
+  if(pmTimer){clearInterval(pmTimer);pmTimer=null;} pmRef=null; pmClaimId=0;
+  document.getElementById('pm-label').textContent='Пробный доступ';
+  document.getElementById('pm-amount').innerHTML='0 <small>\u20BD</small>';
+  pmSet('pm-body',
+    '<p class="pm-note" style="margin-top:2px">7 дней: 3 правки резюме и 15 минут голосовых тренировок. Без карты и подписки — код появится сразу.</p>'+
+    '<input id="pm-email" class="pm-email" type="email" inputmode="email" maxlength="100" placeholder="Ваш e-mail">'+
+    '<button class="pm-btn" style="width:100%;margin-top:12px" onclick="demoRequest()">Получить код</button>');
+  document.getElementById('pm-ov').style.display='flex';
+}
+function demoRequest(){
+  var em=document.getElementById('pm-email').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em)){document.getElementById('pm-email').style.borderColor='#d33';return;}
+  pmSet('pm-body','<div class="pm-status"><span class="dot"></span>Создаём пробный код…</div>');
+  fetch('https://app.prepsay.ru/api/yookassa/demo/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})})
+    .then(function(r){return r.json().then(function(d){return {s:r.status,d:d};});})
+    .then(function(x){
+      if(!x.s||x.s>=300||!x.d.ok||!x.d.token){ throw new Error((x.d&&x.d.detail)||''); }
+      pmSet('pm-body',
+        '<p class="pm-success-title">Код готов</p>'+
+        '<div class="pm-codebox"><code>'+x.d.token+'</code></div>'+
+        '<p class="pm-note">Активация: <a href="https://app.prepsay.ru/?cabinet">кабинет</a> → «Активировать» → вставить код (можно целиком сообщение).</p>'+
+        '<button type="button" class="pm-btn" style="width:100%" onclick="pmCopy(this,\''+x.d.token+'\')">Скопировать код</button>');
+    })
+    .catch(function(e){
+      var m=(e&&e.message)?e.message:'';
+      if(!m||m.indexOf('HTTP')===0){m='Не удалось создать код. Попробуйте ещё раз через минуту или напишите на prepsay@gmail.com.';}
+      pmSet('pm-body','<p class="pm-note">'+m+'</p>');
+    });
+}
+function pmCopy(btn,tok){
+  try{navigator.clipboard.writeText(tok);}catch(e){}
+  var i=document.createElement('textarea');i.value=tok;document.body.appendChild(i);i.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(i);
+  btn.textContent='Скопировано';setTimeout(function(){btn.textContent='Скопировать код';},1600);
 }
 function pmClose(){document.getElementById('pm-ov').style.display='none';if(pmTimer){clearInterval(pmTimer);pmTimer=null;}}
 document.getElementById('pm-ov').addEventListener('click',function(e){if(e.target===this)pmClose();});

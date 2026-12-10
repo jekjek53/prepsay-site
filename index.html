@@ -566,7 +566,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         <div class="vip-side">
           <div class="price">35 000 ₽</div>
           <div class="per">за срок до 2 месяцев · по анкете</div>
-          <a class="btn" href="pay.html#vip">Оставить заявку</a>
+          <a class="btn" href="pay.html#vip" onclick="vipModal();return false">Оставить заявку</a>
           <p class="fine">Оплата — только после короткого разговора со мной.</p>
         </div>
       </div>
@@ -767,6 +767,17 @@ function pmPoll(){
     .catch(function(){});
 }
 function pmClose(){document.getElementById('pm-ov').style.display='none';if(pmTimer){clearInterval(pmTimer);pmTimer=null;}}
+function vipModal(){
+  document.getElementById('pm-label').textContent='VIP «Руководитель»';
+  document.getElementById('pm-amount').textContent='35 000 ₽';
+  if(pmTimer){clearInterval(pmTimer);pmTimer=null;} pmRef=null;
+  document.getElementById('pm-body').innerHTML=
+    '<p class="small" style="margin:4px 0 10px">Пакет включается после короткого разговора с автором: сверим сценарий, задачи и сроки — затем персональная оплата и код доступа.</p>'+
+    '<p class="small" style="font-weight:700;margin:0 0 14px">Свяжитесь с автором в Telegram — бот @prepsay_bot</p>'+
+    '<a href="https://t.me/prepsay_bot" style="display:inline-block;background:#1D5FDB;color:#fff;border-radius:10px;padding:12px 22px;font-weight:600;text-decoration:none">Написать в Telegram</a>';
+  document.getElementById('pm-ov').style.display='flex';
+}
+
 document.getElementById('pm-ov').addEventListener('click',function(e){if(e.target===this)pmClose();});
 window.addEventListener('load',function(){var h=(location.hash||'').replace('#','');var el=h&&document.getElementById(h);if(el&&el.classList.contains('pay-card')){setTimeout(function(){el.click();},150);try{history.replaceState(null,'',location.pathname);}catch(e){}}});
 </script>

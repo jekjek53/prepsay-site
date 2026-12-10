@@ -782,7 +782,7 @@ function payProceed(){
         '<div class="pm-qrwrap"><img src="https://app.prepsay.ru'+x.d.qr+'" alt="QR для оплаты СБП" width="224" height="224"></div>'+
         '<p class="pm-note">Наведите камеру телефона — приложение банка откроется уже с этой суммой, останется нажать «Оплатить». Чек отправим на '+pmEmail.replace(/</g,'&lt;')+'.</p>'+
         '<div class="pm-status"><span class="dot"></span>Ждём оплату…</div>'+
-        '<button class="pm-alt" onclick="pmAlt()">Другой способ — переводом в Т-Банк</button>');
+        '<p class="pm-note">Нет СБП в банке? Резервный перевод — в блоке «Другая сумма» на pay.html.</p>');
       if(pmTimer) clearInterval(pmTimer);
       pmTimer=setInterval(pmPoll,3000);
     })

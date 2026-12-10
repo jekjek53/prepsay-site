@@ -730,6 +730,8 @@ lb.addEventListener('click',close);document.addEventListener('keydown',function(
 @keyframes pmpulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 .pm-email{display:block;width:calc(100% - 8px);max-width:300px;margin:12px auto 0;padding:11px 14px;border:1px solid #E3EAF4;border-radius:12px;font:inherit;font-size:14px;color:#0B2545;background:#fff}
 .pm-email:focus{outline:none;border-color:#1D5FDB}
+.pm-alt{display:inline-block;margin:12px auto 2px;background:none;border:none;color:#5a6b84;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 8px}
+.pm-alt:hover{color:#0B2545}
 .pm-hr{height:1px;background:#EEF2F8;margin:16px -10px 14px}
 .pm-success-title{margin:0 0 0;font-size:16px;font-weight:700;color:#0f7b46}
 .pm-codebox{background:#F3F6FB;border:1px solid #CFDCEF;border-radius:14px;padding:16px;margin:10px 0 4px}
@@ -767,7 +769,8 @@ function payModal(plan,amount,label){
         '<div class="pm-qrwrap"><img src="https://app.prepsay.ru'+x.d.qr+'" alt="QR для оплаты СБП" width="224" height="224"></div>'+
         '<input id="pm-email" class="pm-email" type="email" inputmode="email" maxlength="100" placeholder="E-mail для чека (необязательно)">'+
         '<p class="pm-note">Наведите камеру телефона — приложение банка откроется уже с этой суммой, останется нажать «Оплатить». Электронный чек самозанятого отправим на указанный e-mail после оплаты.</p>'+
-        '<div class="pm-status"><span class="dot"></span>Ждём оплату…</div>');
+        '<div class="pm-status"><span class="dot"></span>Ждём оплату…</div>'+
+        '<button class="pm-alt" onclick="pmAlt('+amount+')">Другой способ — переводом в Т-Банк</button>');
       if(pmTimer) clearInterval(pmTimer);
       pmTimer=setInterval(pmPoll,3000);
     })
@@ -796,6 +799,14 @@ function pmPoll(){
     .catch(function(){});
 }
 function pmClose(){document.getElementById('pm-ov').style.display='none';if(pmTimer){clearInterval(pmTimer);pmTimer=null;}}
+function pmAlt(amount){
+  if(pmTimer){clearInterval(pmTimer);pmTimer=null;} pmRef=null;
+  pmSet('pm-body',
+    '<div class="pm-qrwrap"><img src="https://prepsay.ru/assets/qr_tbank.png" alt="QR перевода Т-Банка" width="224" height="224"></div>'+
+    '<p class="pm-note">Откроется страница перевода Т-Банка — введите сумму вручную: '+amount.toLocaleString('ru-RU')+' \u20BD. Деньги придут на счёт автора, без комиссии сервиса.</p>'+
+    '<p class="pm-note">После перевода напишите боту @prepsay_bot «оплатил(а)» и название пакета — вышлю чек НПД и код активации лично.</p>');
+}
+
 function vipModal(){
   document.getElementById('pm-label').textContent='VIP «Руководитель»';
   document.getElementById('pm-amount').innerHTML='35\u00a0000 <small>\u20BD</small>';

@@ -821,10 +821,9 @@ function pmClose(){document.getElementById('pm-ov').style.display='none';if(pmTi
 function pmAlt(){
   if(pmTimer){clearInterval(pmTimer);pmTimer=null;} pmRef=null;
   pmSet('pm-body',
-    '<p class="pm-tbtitle">'+TBSHIELD+'<span>Оплата автору — Евгению Чернявскому</span></p>'+
+    '<p class="pm-tbtitle">'+TBSHIELD+'<span>Перевод в Т\u2011Банк</span></p>'+
     '<div class="pm-qrwrap"><img src="https://prepsay.ru/assets/qr_tbank.png" alt="QR: перевод Евгению Чернявскому в Т-Банке" width="224" height="224"></div>'+
-    '<p class="pm-note" style="font-weight:700;color:#0B2545">Сумма: '+pmAmount.toLocaleString('ru-RU')+' \u20BD · получатель: Евгений Чернявский (Т\u2011Банк)</p>'+
-    '<p class="pm-note">Наведите камеру — откроется перевод. Проверьте получателя и сумму, подтвердите оплату. Без комиссии сервиса.</p>'+
+    '<p class="pm-note">Наведите камеру — откроется перевод Евгению Чернявскому (Т\u2011Банк). Проверьте сумму и получателя, подтвердите оплату. Без комиссии сервиса.</p>'+
     '<p class="pm-note">Код доступа придёт от бота @prepsay_bot: напишите ему «оплатил(а)» и название пакета'+(pmEmail?' — чек НПД вышлю на ваш e-mail '+pmEmail.replace(/</g,'&lt;')+'.':'.')+'</p>');
 }
 function vipModal(){

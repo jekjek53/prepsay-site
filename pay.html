@@ -188,11 +188,11 @@ if(/pay\.html$/.test(location.pathname)&&window.ym){ym(114902431,'reachGoal','pa
   </div>
 </div>
 <script>
-var pmTimer=null,pmRef=null,pmEmail='',pmPlan='',pmAmount=0,pmClaimId=0;
+var pmTimer=null,pmRef=null,pmEmail='',pmPlan='',pmAmount=0,pmClaimId=0,pmClaimKey='';
 var TBSHIELD='<svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-5px" aria-hidden="true"><path d="M3 3h18v10a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8V3z" fill="#FFDD2D"/><path d="M8 7h8v3h-2.5v7h-3v-7H8V7z" fill="#1F1F1F"/></svg>';
 function pmSet(id,html){document.getElementById(id).innerHTML=html;}
 function payModal(plan,amount,label){
-  pmPlan=plan;pmAmount=amount;pmClaimId=0;
+  pmPlan=plan;pmAmount=amount;pmClaimId=0;pmClaimKey='';
   document.getElementById('pm-label').textContent=label;
   document.getElementById('pm-amount').innerHTML=amount.toLocaleString('ru-RU')+' <small>\u20BD</small>';
   if(pmTimer){clearInterval(pmTimer);pmTimer=null;} pmRef=null;
@@ -244,7 +244,7 @@ function pmPoll(){
     .catch(function(){});
 }
 function pmSuccess(token){
-  pmClaimId=0;
+  pmClaimId=0;pmClaimKey='';
   var emEsc=(pmEmail||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   var emLine=pmEmail?('<p class="pm-note">Чек НПД отправим на '+emEsc+'.</p>'):'';
   pmSet('pm-body',
@@ -281,7 +281,7 @@ function pmClaim(){
     .then(function(r){return r.json().then(function(d){return {s:r.status,d:d};});})
     .then(function(x){
       if(!x.s||x.s>=300||!x.d.ok){ throw new Error((x.d&&x.d.detail)||('HTTP '+x.s)); }
-      pmClaimId=x.d.claim_id;
+      pmClaimId=x.d.claim_id;pmClaimKey=x.d.claim_key||'';
       pmSet('pm-body',
         '<div class="pm-status"><span class="dot"></span>Заявка №C-'+pmClaimId+' принята</div>'+
         '<p class="pm-note">Мы проверим перевод — и код появится прямо в этом окне (обычно до часа в рабочее время). Не закрывайте страницу.</p>');
@@ -294,7 +294,7 @@ function pmClaim(){
 }
 function pmClaimPoll(){
   if(!pmClaimId) return;
-  fetch('https://app.prepsay.ru/api/yookassa/claim-status?id='+pmClaimId)
+  fetch('https://app.prepsay.ru/api/yookassa/claim-status?id='+pmClaimId+'&key='+encodeURIComponent(pmClaimKey))
     .then(function(r){return r.json();})
     .then(function(d){
       if(d&&d.token){ if(pmTimer){clearInterval(pmTimer);pmTimer=null;} pmClaimId=0; pmSuccess(d.token); }
@@ -303,7 +303,7 @@ function pmClaimPoll(){
 function vipModal(){
   document.getElementById('pm-label').textContent='VIP «Руководитель»';
   document.getElementById('pm-amount').innerHTML='35\u00a0000 <small>\u20BD</small>';
-  if(pmTimer){clearInterval(pmTimer);pmTimer=null;} pmRef=null; pmClaimId=0;
+  if(pmTimer){clearInterval(pmTimer);pmTimer=null;} pmRef=null; pmClaimId=0; pmClaimKey='';
   pmSet('pm-body',
     '<p class="pm-note" style="margin-top:2px">Пакет включается после короткого разговора с автором: сверим сценарий, задачи и сроки — затем персональная оплата и код доступа.</p>'+
     '<input id="pm-email" class="pm-email" type="email" inputmode="email" maxlength="100" placeholder="Ваш e-mail для связи">'+

@@ -206,6 +206,7 @@ function pmPoll(){
 }
 function pmClose(){document.getElementById('pm-ov').style.display='none';if(pmTimer){clearInterval(pmTimer);pmTimer=null;}}
 document.getElementById('pm-ov').addEventListener('click',function(e){if(e.target===this)pmClose();});
+window.addEventListener('load',function(){var h=(location.hash||'').replace('#','');var el=h&&document.getElementById(h);if(el&&el.classList.contains('pay-card')){setTimeout(function(){el.click();},150);}});
 </script>
 
 </body>

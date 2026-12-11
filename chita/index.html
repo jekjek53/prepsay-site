@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>PrepSay — подготовка к собеседованию для соискателей Забайкальского края</title>
+<meta name="description" content="Бесплатный ИИ-тренажёр собеседований: разбор резюме под вакансию и голосовая тренировка с разбором каждого ответа. Для соискателей Забайкальского края — код выдаётся сразу на сайте.">
+<style>
+  :root{
+    --bg:#F3F6FB; --blue:#1D5FDB; --card:#fff; --ink:#0E1A2E;
+    --line:rgba(11,37,69,.09); --muted:#56627A; --blue-soft:#E8F0FD; --ok:#1a8f5c; --ok-soft:#E7F6EF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.55;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .hdr{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.01em}
+  .logo b{color:var(--blue)}
+  .tagline{font-size:13px;color:var(--muted);font-weight:600}
+  @media(max-width:560px){.tagline{display:none}}
+  .hero{padding:64px 0 54px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+  .kicker{display:inline-block;color:var(--blue);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:780px}
+  .sub{color:var(--muted);font-size:clamp(15px,1.9vw,18.5px);max-width:760px;margin-top:16px}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:16px 28px;font-weight:800;font-size:17px;cursor:pointer;margin-top:26px;box-shadow:0 6px 18px rgba(29,95,219,.25)}
+  .cta:hover{filter:brightness(1.06)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .chip{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700}
+  .chip.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+  .chip.blue{background:var(--blue-soft);border-color:transparent;color:var(--blue)}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(22px,3.2vw,30px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+  .lead2{color:var(--muted);font-size:16px;max-width:760px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 2px rgba(11,37,69,.04)}
+  .card h3{font-size:16.5px;font-weight:800;margin:12px 0 8px}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .ic{width:40px;height:40px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
+  .ic svg{width:22px;height:22px}
+  .ic.ok{background:var(--ok-soft);color:var(--ok)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .step .n{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .step h3{font-size:15.5px;font-weight:800;margin:12px 0 6px}
+  .step p{font-size:13.5px;color:var(--muted)}
+  .spec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:26px}
+  .spec h3{font-size:18px;font-weight:800;margin-bottom:10px}
+  .spec p{font-size:14.5px;color:var(--muted);max-width:760px}
+  .spec ol{margin:14px 0 0 20px;font-size:14.5px;color:var(--ink)}
+  .spec ol li{margin:6px 0}
+  .mail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--blue-soft);color:var(--blue);border-radius:10px;padding:11px 18px;font-weight:800;font-size:15px;text-decoration:none}
+  footer{padding:34px 0 44px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--blue);text-decoration:none;font-weight:700}
+  .flinks{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+  /* модалка */
+  .ov{display:none;position:fixed;inset:0;background:rgba(14,26,46,.45);z-index:100;align-items:center;justify-content:center;padding:18px}
+  .ov.show{display:flex}
+  .box{background:#fff;border-radius:18px;max-width:430px;width:100%;padding:26px 24px;position:relative;box-shadow:0 20px 60px rgba(14,26,46,.25)}
+  .box .x{position:absolute;top:12px;right:14px;border:none;background:none;font-size:22px;color:var(--muted);cursor:pointer;line-height:1}
+  .box h3{font-size:19px;font-weight:800;margin-bottom:4px}
+  .note{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .em{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:15px;font-family:inherit;outline:none}
+  .em:focus{border-color:var(--blue)}
+  .btn{width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;margin-top:12px;font-family:inherit}
+  .status{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;padding:8px 0}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);animation:p 1s infinite alternate}
+  @keyframes p{to{opacity:.3}}
+  .succ-t{font-size:17px;font-weight:800;color:var(--ok);margin-bottom:8px}
+  .codebox{background:var(--blue-soft);border-radius:12px;padding:14px;text-align:center;margin:10px 0}
+  .codebox code{font-size:20px;font-weight:800;letter-spacing:.06em;color:var(--blue);font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hdr">
+    <span class="logo">Prep<b>Say</b></span>
+    <span class="tagline">Забайкальскому краю — бесплатный доступ</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">Проект для соискателей Забайкальского края</span>
+    <h1>Подготовьтесь к собеседованию — бесплатно, прямо в браузере</h1>
+    <p class="sub">PrepSay — онлайн-тренажёр собеседований. Разберём резюме под конкретную вакансию и потренируем ответы вслух: виртуальные собеседники задают вопросы, а сервис подробно разбирает каждый ответ. Устанавливать ничего не нужно, работает на телефоне и компьютере.</p>
+    <button class="cta" onclick="demoOpen()">Получить бесплатный код
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+    <div class="chips">
+      <span class="chip blue">код — сразу на сайте</span>
+      <span class="chip">без установки приложений</span>
+      <span class="chip">без Telegram</span>
+      <span class="chip ok">данные — в России</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Что внутри</h2>
+    <p class="lead2">Методика сервиса — каркас «мысль — факт — результат»: готовимся на фактах собственного опыта, ничего не выдумываем.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></div>
+        <h3>Резюме под вакансию</h3>
+        <p>Сервис разберёт резюме вместе с вакансией: покажет сильные стороны и подскажет, как готовить ответы о своём опыте.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <h3>Голосовая тренировка</h3>
+        <p>Собеседование вслух: вопросы задают виртуальные собеседники — «руководитель», «HR-специалист», «собственник бизнеса». Тренируйтесь дома столько раз, сколько нужно.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Разбор каждого ответа</h3>
+        <p>Что прозвучало убедительно, чего не хватило, как ответить сильнее — подробный разбор после каждого ответа.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Как начать — три шага</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Получите бесплатный код</h3><p>Нажмите кнопку — код появится сразу на этой странице. Нужен только e-mail.</p></div>
+      <div class="step"><div class="n">2</div><h3>Откройте кабинет</h3><p>Введите код в кабинете — подойдёт код целиком, прямо из сообщения. Регистрация не нужна.</p></div>
+      <div class="step"><div class="n">3</div><h3>Загрузите резюме и вакансию</h3><p>Начните разбор и тренировку. На бесплатный пробный период: 3 правки резюме и 15 минут голосовых тренировок.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Специалистам службы занятости</h2>
+    <p class="lead2">Готовим пилот для служб занятости Забайкальского края: бесплатный доступ для участников программ, мастер-класс для специалистов по подготовке к собеседованию, анонимная статистика по итогам. Без закупок и без передачи персональных данных граждан сервису.</p>
+    <div class="spec">
+      <h3>Как выдать код участнику на приёме</h3>
+      <ol>
+        <li>Открыть на любом компьютере или телефоне страницу <b>prepsay.ru/chita</b>.</li>
+        <li>Участник нажимает «Получить бесплатный код», указывает свой e-mail — код появляется на экране.</li>
+        <li>Дальше — по инструкции на экране: кабинет → код → резюме и вакансия.</li>
+      </ol>
+      <p style="margin-top:12px">Занимает меньше минуты, памятка специалисту — одна страница. Поддержка участников — на стороне PrepSay.</p>
+      <a class="mail" href="mailto:prepsay@gmail.com?subject=Пилот%20PrepSay%20—%20Забайкальский%20край">Обсудить пилот: prepsay@gmail.com
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+    </div>
+    <div class="chips">
+      <span class="chip ok">серверы в России · 152-ФЗ</span>
+      <span class="chip ok">иностранные мессенджеры не используются</span>
+      <span class="chip ok">аудио не хранится</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="font-size:17px">Prep<b>Say</b></span> · <b>Готовься. Говори уверенно.</b>
+    <div class="flinks">
+      <a href="https://prepsay.ru/">Главная</a>
+      <a href="https://prepsay.ru/policy.html">Политика обработки персональных данных</a>
+      <a href="https://prepsay.ru/offer.html">Публичная оферта</a>
+      <a href="mailto:prepsay@gmail.com">prepsay@gmail.com</a>
+    </div>
+    <p style="margin-top:12px">© 2026 PrepSay · Самарский продукт — для соискателей Забайкальского края</p>
+  </div>
+</footer>
+
+<!-- модалка выдачи кода -->
+<div class="ov" id="ov">
+  <div class="box">
+    <button class="x" onclick="demoClose()" aria-label="Закрыть">×</button>
+    <div id="mbody">
+      <h3>Пробный доступ</h3>
+      <p class="note">7 дней: 3 правки резюме и 15 минут голосовых тренировок. Без карты и подписки — код появится сразу.</p>
+      <input id="em" class="em" type="email" inputmode="email" maxlength="100" placeholder="Ваш e-mail">
+      <button class="btn" onclick="demoReq()">Получить код</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function demoOpen(){
+  document.getElementById('ov').classList.add('show');
+  document.getElementById('mbody').innerHTML =
+    '<h3>Пробный доступ</h3>'+
+    '<p class="note">7 дней: 3 правки резюме и 15 минут голосовых тренировок. Без карты и подписки — код появится сразу.</p>'+
+    '<input id="em" class="em" type="email" inputmode="email" maxlength="100" placeholder="Ваш e-mail">'+
+    '<button class="btn" onclick="demoReq()">Получить код</button>';
+}
+function demoClose(){ document.getElementById('ov').classList.remove('show'); }
+document.getElementById('ov').addEventListener('click', function(e){ if(e.target===this) demoClose(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') demoClose(); });
+function mset(html){ document.getElementById('mbody').innerHTML = html; }
+function demoReq(){
+  var em = document.getElementById('em').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em)){ document.getElementById('em').style.borderColor='#d33'; return; }
+  mset('<div class="status"><span class="dot"></span>Создаём пробный код…</div>');
+  fetch('https://app.prepsay.ru/api/yookassa/demo/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})})
+    .then(function(r){ return r.json().then(function(d){ return {s:r.status,d:d}; }); })
+    .then(function(x){
+      if(!x.s||x.s>=300||!x.d.ok||!x.d.token){ throw new Error((x.d&&x.d.detail)||''); }
+      if(window.ym){ try{ ym(114902431,'reachGoal','demo_chita'); }catch(e){} }
+      mset(
+        '<p class="succ-t">Код готов</p>'+
+        '<div class="codebox"><code>'+x.d.token+'</code></div>'+
+        '<p class="note">Активация: <a href="https://app.prepsay.ru/?cabinet" target="_blank" rel="noopener">кабинет</a> → «Активировать» → вставить код (можно целиком сообщение).</p>'+
+        '<button class="btn" onclick="copyCode(this,\''+x.d.token+'\')">Скопировать код</button>');
+    })
+    .catch(function(e){
+      var m=(e&&e.message)?e.message:'';
+      if(!m){ m='Не удалось создать код. Попробуйте ещё раз через минуту или напишите на prepsay@gmail.com.'; }
+      mset('<p class="note">'+m+'</p>');
+    });
+}
+function copyCode(btn,tok){
+  try{ navigator.clipboard.writeText(tok); }catch(e){}
+  var i=document.createElement('textarea'); i.value=tok; document.body.appendChild(i); i.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(i);
+  btn.textContent='Скопировано'; setTimeout(function(){ btn.textContent='Скопировать код'; },1600);
+}
+/* Yandex.Metrika counter */
+(function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114902431', 'ym');
+ym(114902431, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114902431" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+
+</body>
+</html>

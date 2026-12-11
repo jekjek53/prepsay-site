@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepSay — пилот для служб занятости Забайкальского края</title>
+<style>
+  :root{
+    --bg:#F3F6FB; --blue:#1D5FDB; --card:#fff; --ink:#0E1A2E;
+    --line:rgba(11,37,69,.09); --muted:#56627A;
+    --blue-soft:#E8F0FD; --ok:#1a8f5c; --ok-soft:#E7F6EF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .deck{height:100vh; overflow-y:scroll; scroll-snap-type:y mandatory}
+  .slide{
+    min-height:100vh; scroll-snap-align:start; scroll-snap-stop:always;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:56px clamp(20px,6vw,96px) 64px; position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .brandrow{
+    position:absolute; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px clamp(20px,6vw,96px);
+    font-size:13px; font-weight:700; letter-spacing:.2px;
+  }
+  .logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink)}
+  .logo svg{width:30px;height:30px;border-radius:8px;box-shadow:0 3px 10px rgba(29,95,219,.28)}
+  .logo-word{font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-word .p{color:var(--ink)}
+  .logo-word .s{color:var(--blue)}
+  .dark .logo-word .p{color:#fff}
+  .dark .logo-word .s{color:#7FB0FF}
+  .kicker .flg{width:26px;height:17px;border-radius:3px;box-shadow:0 1px 3px rgba(11,37,69,.22);vertical-align:-3px;margin-right:7px}
+  .logo b{color:var(--blue)}
+  .counter{color:var(--muted); font-weight:600; font-variant-numeric:tabular-nums}
+  .kicker{
+    display:inline-block; color:var(--blue); font-size:13px; font-weight:800;
+    letter-spacing:.14em; text-transform:uppercase; margin-bottom:14px;
+  }
+  h1{font-size:clamp(30px,5.2vw,52px); line-height:1.08; font-weight:800; letter-spacing:-.02em}
+  h2{font-size:clamp(24px,3.6vw,38px); line-height:1.15; font-weight:800; letter-spacing:-.02em; margin-bottom:8px}
+  .sub{color:var(--muted); font-size:clamp(15px,1.6vw,19px); line-height:1.55; max-width:880px; margin-top:14px}
+  .lead{font-size:clamp(16px,1.8vw,21px); line-height:1.6; max-width:900px}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:28px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:22px 22px 20px; box-shadow:0 1px 2px rgba(11,37,69,.04);
+  }
+  .card h3{font-size:17px; font-weight:800; margin:12px 0 8px}
+  .card p{font-size:14.5px; line-height:1.55; color:var(--muted)}
+  .card .ic{
+    width:40px; height:40px; border-radius:11px; background:var(--blue-soft);
+    display:flex; align-items:center; justify-content:center; color:var(--blue);
+  }
+  .card .ic svg{width:22px; height:22px}
+  .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .chip{
+    background:var(--blue-soft); color:var(--blue); border-radius:999px;
+    padding:9px 16px; font-size:14px; font-weight:700; white-space:nowrap;
+  }
+  .chip.ok{background:var(--ok-soft); color:var(--ok)}
+  .chip.ghost{background:#fff; border:1px solid var(--line); color:var(--ink)}
+  .nums{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:30px}
+  .num{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px}
+  .num .v{font-size:clamp(28px,3.4vw,40px); font-weight:800; color:var(--blue); letter-spacing:-.02em}
+  .num .l{font-size:14px; color:var(--muted); margin-top:6px; line-height:1.4}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:30px; counter-reset:st}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; position:relative}
+  .step .n{
+    width:32px; height:32px; border-radius:50%; background:var(--blue); color:#fff;
+    font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px;
+  }
+  .step h3{font-size:15.5px; font-weight:800; margin:12px 0 6px}
+  .step p{font-size:13.5px; color:var(--muted); line-height:1.5}
+  .twocol{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(20px,4vw,60px); align-items:center}
+  @media(max-width:900px){.twocol{grid-template-columns:1fr}}
+  .checks{list-style:none; margin-top:20px}
+  .checks li{display:flex; gap:12px; align-items:flex-start; padding:10px 0; font-size:clamp(15px,1.6vw,18px); line-height:1.5}
+  .checks .ck{flex:0 0 22px; margin-top:2px; color:var(--blue)}
+  .checks b{font-weight:800}
+  .checks .m{color:var(--muted)}
+  .wide{max-width:1020px}
+  .note{font-size:13px; color:var(--muted); margin-top:18px}
+  .fmt{border-top:3px solid var(--blue)}
+  .fmt .tag{
+    display:inline-block; background:var(--blue-soft); color:var(--blue);
+    border-radius:8px; padding:5px 10px; font-size:12.5px; font-weight:800; margin-top:10px;
+  }
+  .legal .ic{background:var(--ok-soft); color:var(--ok)}
+  .dark{background:var(--ink); color:#fff; border-bottom:none}
+  .dark .brandrow{color:#B9C6DA}
+  .dark .logo{color:#fff}
+  .dark h1,.dark h2{color:#fff}
+  .dark .sub,.dark .m{color:#B9C6DA}
+  .dark .card{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.14); box-shadow:none}
+  .dark .card p,.dark .card .m{color:#B9C6DA}
+  .dark .card h3{color:#fff}
+  .dark .step{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.14)}
+  .dark .step p{color:#B9C6DA}
+  .dark .chip{background:rgba(255,255,255,.12); color:#fff}
+  .dark .ck{color:#7FB0FF}
+  .mailbtn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:26px;
+    background:var(--blue); color:#fff; border-radius:12px; padding:14px 22px;
+    font-weight:800; font-size:16px; text-decoration:none;
+  }
+  .foot{position:absolute; bottom:16px; left:0; right:0; text-align:center; font-size:12px; color:var(--muted)}
+  .dark .foot{color:#7E8CA3}
+  /* навигация */
+  .dots{position:fixed; right:16px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px; z-index:50}
+  .dots button{width:9px; height:9px; border-radius:50%; border:none; background:#C4CFDF; cursor:pointer; padding:0}
+  .dots button.on{background:var(--blue); transform:scale(1.25)}
+  .arrows{position:fixed; bottom:16px; right:16px; display:flex; gap:8px; z-index:50}
+  .arrows button{
+    width:42px; height:42px; border-radius:50%; border:1px solid var(--line);
+    background:#fff; color:var(--ink); font-size:17px; cursor:pointer; box-shadow:0 2px 8px rgba(11,37,69,.08);
+  }
+  .arrows button:hover{background:var(--blue-soft)}
+  .hint{position:fixed; bottom:26px; left:50%; transform:translateX(-50%); font-size:12px; color:var(--muted); z-index:50; background:rgba(243,246,251,.85); padding:4px 10px; border-radius:8px}
+  @media print{
+    .dots,.arrows,.hint{display:none !important}
+    .deck{height:auto; overflow:visible; scroll-snap-type:none}
+    .slide{min-height:auto; page-break-after:always; border-bottom:1px solid #ddd}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1. ТИТУЛ -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">1 / 12</span></div>
+    <div class="twocol">
+      <div>
+        <span class="kicker"><svg class="flg" viewBox="0 0 45 30" aria-label="Флаг Забайкальского края" role="img"><rect width="45" height="15" fill="#0B8A3E"/><rect y="15" width="45" height="15" fill="#E1262C"/><polygon points="0,0 22.5,15 0,30" fill="#F7C800"/></svg>Пилот для Забайкальского края · декабрь 2026</span>
+        <h1>ИИ-тренажёр собеседований для участников программ занятости</h1>
+        <p class="sub">PrepSay — онлайн-подготовка к собеседованию: разбор резюме под вакансию и голосовая тренировка с разбором каждого ответа. Предложение для служб занятости <b>Забайкальского края</b> — бесплатно, без закупок, без передачи персональных данных граждан.</p>
+        <div class="chips">
+          <span class="chip">0 ₽ для края</span>
+          <span class="chip">старт от 7 дней</span>
+          <span class="chip ok">данные — в РФ</span>
+        </div>
+      </div>
+      <div class="card" style="padding:28px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <div class="ic" style="width:44px;height:44px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+          <b style="font-size:16px">Готовься. Говори уверенно.</b>
+        </div>
+        <p style="font-size:14.5px;line-height:1.6;color:var(--muted)">Человек отвечает голосом виртуальным собеседникам — «руководителю», «HR-специалисту», «собственнику бизнеса» — и получает подробный разбор каждого ответа. Методика сервиса — каркас <b style="color:var(--ink)">«мысль — факт — результат»</b>: подготовка строится только на фактах самого кандидата.</p>
+      </div>
+    </div>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 2. ЧТО ТАКОЕ PREPSAY -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">2 / 12</span></div>
+    <span class="kicker">Продукт</span>
+    <h2>Что такое PrepSay</h2>
+    <p class="sub">Сервис работает в браузере — на компьютере или смартфоне. Устанавливать ничего не нужно, регистрация — только e-mail, никаких мессенджеров.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></div>
+        <h3>Резюме под вакансию</h3>
+        <p>Разбирает резюме под конкретную вакансию: выделяет сильные стороны кандидата и показывает, чего не хватает, чтобы подготовить честный и убедительный ответ.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <h3>Голосовая тренировка</h3>
+        <p>Собеседование вслух с виртуальными собеседниками: вопросы задаются голосом, ответы — голосом. Можно тренироваться дома, столько раз, сколько нужно.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Разбор каждого ответа</h3>
+        <p>После каждого ответа — подробный разбор: что прозвучало убедительно, чего не хватило, как ответить сильнее. По каркасу «мысль — факт — результат».</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip ghost">работает в браузере</span>
+      <span class="chip ghost">без установки приложений</span>
+      <span class="chip ghost">без Telegram</span>
+      <span class="chip ghost">серверы в России</span>
+    </div>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 3. КАК ЭТО РАБОТАЕТ У УЧАСТНИКА -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">3 / 12</span></div>
+    <span class="kicker">Путь участника</span>
+    <h2>Как проходит подготовка — четыре шага</h2>
+    <p class="sub">От участника нужны только резюме и вакансия, на которую он претендует. Всё остальное сервис делает сам.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Получает доступ</h3><p>Код выдаётся на приёме у специалиста центра (или бесплатно на сайте). Вводит код — доступ открыт, без регистрации и установки.</p></div>
+      <div class="step"><div class="n">2</div><h3>Загружает резюме и вакансию</h3><p>Сервис разбирает пару «резюме + вакансия»: сильные стороны, зоны роста, чего ждать на собеседовании.</p></div>
+      <div class="step"><div class="n">3</div><h3>Тренируется голосом</h3><p>Отвечает виртуальным собеседникам вслух. После каждого ответа — подробный разбор и рекомендация, как сказать сильнее.</p></div>
+      <div class="step"><div class="n">4</div><h3>Идёт на собеседование</h3><p>Ответы уже отрепетированы, волнение снижено: человек рассказывает о своём опыте на фактах, по ясной структуре.</p></div>
+    </div>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 4. ПОЧЕМУ СЕЙЧАС -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">4 / 12</span></div>
+    <span class="kicker">Контекст края</span>
+    <h2>Почему это актуально именно сейчас</h2>
+    <div class="nums">
+      <div class="num"><div class="v">18 000+</div><div class="l">вакансий представлено в базе для жителей края <span class="m">— по публичным данным департамента, декабрь 2026</span></div></div>
+      <div class="num"><div class="v">100 000+</div><div class="l">вакансий предложено работодателями края за 2026 год</div></div>
+      <div class="num"><div class="v">0 ₽</div><div class="l">стоимость пилота для бюджета края — сервис предоставляется бесплатно</div></div>
+    </div>
+    <p class="sub" style="margin-top:26px">Вакансий много — значит, контакт «кандидат — работодатель» становится ключевым этапом: <b>умение уверенно рассказать о своём опыте</b> напрямую влияет на результат трудоустройства. При этом ИИ-инструменты — приоритет государственной политики («Экономика данных»): пилот такого сервиса — наглядная цифровая инициатива региона.</p>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 5. ВЫГОДА 1: КПЭ -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">5 / 12</span></div>
+    <span class="kicker">Выгода 1 — результат по программе</span>
+    <h2>Подготовленный кандидат чаще доходит до трудоустройства</h2>
+    <div class="twocol" style="margin-top:24px">
+      <ul class="checks wide">
+        <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Главный показатель службы — трудоустройство участника.</b><span class="m"> Тренировка собеседования — недостающее звено между резюме и оффером: человек подготовлен к решающему разговору.</span></span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Снижается барьер волнения.</b><span class="m"> Когда ответы отрепетированы дома, на встрече с работодателем кандидат спокойнее и убедительнее.</span></span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Работодатели края получают подготовленных кандидатов</b><span class="m"> — людей, которые умеют рассказать о себе. Это усиливает репутацию службы у работодателей.</span></span></li>
+      </ul>
+      <div class="card" style="padding:26px">
+        <div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h3 style="margin-top:0">Методика — только факты</h3>
+        <p>Каркас «мысль — факт — результат» учит кандидата отвечать на фактах своего опыта. Сервис не «выдумывает» опыт за человека — он помогает его уверенно презентовать.</p>
+      </div>
+    </div>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 6. ВЫГОДА 2: ИННОВАЦИЯ БЕЗ БЮДЖЕТА -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">6 / 12</span></div>
+    <span class="kicker">Выгода 2 — цифровая инициатива</span>
+    <h2>Пилот ИИ-сервиса — без закупок и без бюджета</h2>
+    <div class="cards" style="margin-top:26px">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+        <h3>0 ₽ для края</h3>
+        <p>Сервис, поддержка, методика и инструкционные материалы — на стороне разработчика. Бюджетные средства не привлекаются.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 4v5c0 4.4-3 8.2-7 9-4-.8-7-4.6-7-9V7z"/></svg></div>
+        <h3>Без закупочных процедур</h3>
+        <p>Формат информационного сотрудничества и бесплатного доступа — контрактные процедуры не требуются.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Наглядная ИИ-инициатива</h3>
+        <p>Пилот ИИ-тренажёра — готовый пример цифровой трансформации услуг занятости для отчётов и презентаций департамента.</p>
+      </div>
+    </div>
+    <p class="note">Для специалистов ЦЗН нагрузки нет: выдача кода на приёме занимает меньше минуты, инструкционная памятка — одна страница.</p>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 7. ВЫГОДА 3: МЕДИЙНЫЙ ПОВОД -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">7 / 12</span></div>
+    <span class="kicker">Выгода 3 — информационный повод</span>
+    <h2>Готовый медийный сюжет для региона</h2>
+    <div class="twocol" style="margin-top:24px">
+      <div>
+        <ul class="checks">
+          <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Пресс-релиз по итогам запуска:</b><span class="m"> «В Забайкальском крае соискателям доступен ИИ-тренажёр собеседований».</span></span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Межрегиональная история:</b><span class="m"> самарский разработчик помогает соискателям Забайкалья — сюжет интересен СМИ обоих регионов.</span></span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Повторные поводы:</b><span class="m"> итоги пилота с цифрами, вебинар для специалистов, расширение на новые районы.</span></span></li>
+        </ul>
+      </div>
+      <div class="card" style="padding:26px">
+        <div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></div>
+        <h3 style="margin-top:0">Повод в тему текущей повестке</h3>
+        <p>Инициатива логично продолжает публичную линию департамента о снижении безработицы и росте вакансий в крае — и показывает её технологическое продолжение: не только «вакансий много», но и «помогаем дойти до результата».</p>
+      </div>
+    </div>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 8. ПРАВОВАЯ РАМКА -->
+  <section class="slide legal">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">8 / 12</span></div>
+    <span class="kicker">Снятые заранее вопросы</span>
+    <h2>Правовая рамка — то, что обычно тормозит, уже учтено</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>41-ФЗ: без мессенджеров</h3>
+        <p>Сервис не использует Telegram и другие иностранные мессенджеры — работа полностью в браузере, что совместимо с ограничениями для госорганов.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>152-ФЗ: данные — в России</h3>
+        <p>Серверы расположены в РФ. При выдаче кодов через специалистов персональные данные граждан сервису не передаются вовсе: код работает без регистрации.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Российский контур ИИ</h3>
+        <p>Для пилота подготовим режим, при котором распознавание речи и текстовая ИИ-модель работают на российских сервисах (SpeechKit / SaluteSpeech, GigaChat / YandexGPT / T-pro): данные не покидают РФ.</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip ok">трансграничной передачи нет</span>
+      <span class="chip ok">аудио не хранится</span>
+      <span class="chip ok">формулировки — на согласование с юристами департамента</span>
+    </div>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 9. ФОРМАТЫ ПИЛОТА -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">9 / 12</span></div>
+    <span class="kicker">Глубина пилота — на выбор</span>
+    <h2>Три формата — можно начать с самого простого</h2>
+    <div class="cards">
+      <div class="card fmt">
+        <h3 style="margin-top:0">1 · Информационный</h3>
+        <p>Участникам программ на консультации сообщают адрес сайта: бесплатный пробный доступ выдаётся сразу. Готовый текст для стенда и объявления.</p>
+        <span class="tag">старт ~7 дней</span>
+      </div>
+      <div class="card fmt">
+        <h3 style="margin-top:0">2 · Базовый</h3>
+        <p>Партия бесплатных кодов — специалисты выдают на приёме. Онлайн-мастер-класс для специалистов ЦЗН: «Как помочь соискателю подготовиться к собеседованию». Совместный пресс-релиз.</p>
+        <span class="tag">2–3 недели</span>
+      </div>
+      <div class="card fmt">
+        <h3 style="margin-top:0">3 · Расширенный</h3>
+        <p>К базовому: анонимные метрики для отчётности (активированные коды, завершённые тренировки, самооценка уверенности до/после) и выступление автора на краевом кадровом мероприятии.</p>
+        <span class="tag">после форматов 1–2</span>
+      </div>
+    </div>
+    <p class="note">Каждый следующий формат запускается только по итогам предыдущего — темп задаёт департамент.</p>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 10. ЧТО ПОТРЕБУЕТСЯ ОТ СЛУЖБЫ -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">10 / 12</span></div>
+    <span class="kicker">Нагрузка на сторону службы</span>
+    <h2>От службы понадобится минимум</h2>
+    <div class="twocol" style="margin-top:24px">
+      <ul class="checks wide">
+        <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Контакт.</b> Один куратор со стороны департамента и канал информирования участников (специалисты на приёме, стенд, сайт центра).</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>30–40 минут</b> на онлайн-мастер-класс для специалистов (для базового формата) — в удобное для края время.</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Передача кодов участникам</b> на приёме — меньше минуты на человека, по одностраничной памятке.</span></li>
+      </ul>
+      <div class="card" style="padding:26px">
+        <div class="ic" style="margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+        <h3 style="margin-top:0">Всё остальное — на нашей стороне</h3>
+        <p>Хостинг и поддержка, методика, памятки для специалистов, пресс-материалы, статистика пилота. Внесение изменений по обратной связи специалистов — оперативно.</p>
+      </div>
+    </div>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 11. ЧЕСТНЫЕ РАМКИ -->
+  <section class="slide">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">11 / 12</span></div>
+    <span class="kicker">Честные рамки</span>
+    <h2>Что мы прямо не обещаем</h2>
+    <ul class="checks wide" style="margin-top:26px">
+      <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span><b>Не гарантия трудоустройства.</b><span class="m"> Тренажёр повышает готовность к собеседованию; результат зависит от многих факторов.</span></span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span><b>Дополнение, а не замена.</b><span class="m"> Сервис дополняет консультации специалистов ЦЗН, а не подменяет их.</span></span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span><b>Только факты кандидата.</b><span class="m"> Методика работает на фактах опыта участника и не «выдумывает» ответы за него.</span></span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span><b>Публичные формулировки</b><span class="m"> о сотрудничестве — только по согласованию с пресс-службой департамента.</span></span></li>
+    </ul>
+    <div class="foot">prepsay.ru</div>
+  </section>
+
+  <!-- 12. СЛЕДУЮЩИЙ ШАГ -->
+  <section class="slide dark">
+    <div class="brandrow"><span class="logo" href="https://prepsay.ru/" aria-label="PrepSay"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B7BF0"/><stop offset="1" stop-color="#1A52C9"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g0)"/><g transform="translate(60 59) scale(0.84) translate(-60 -65)"><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g fill="#fff"><rect x="16" y="24" width="88" height="64" rx="18"/><path d="M64 86 H86 V106 Z"/></g><line x1="22" y1="102" x2="77" y2="47" stroke="#000" stroke-width="11"/><path d="M89 35 H61 L89 63 Z" fill="#000"/><line x1="33" y1="65" x2="53" y2="45" stroke="#000" stroke-width="11" stroke-linecap="butt"/></mask><rect width="120" height="120" fill="#FFFFFF" mask="url(#m0)"/></g></svg><span class="logo-word"><span class="p">Prep</span><span class="s">Say</span></span></span><span class="counter">12 / 12</span></div>
+    <span class="kicker" style="color:#7FB0FF">Следующий шаг</span>
+    <h2>Три шага до запуска</h2>
+    <div class="steps" style="margin-top:30px">
+      <div class="step"><div class="n">1</div><h3 style="color:#fff">Выбираем формат</h3><p>Короткий звонок 30 минут или обмен сообщениями — фиксируем формат и сроки.</p></div>
+      <div class="step"><div class="n">2</div><h3 style="color:#fff">Готовим пакет</h3><p>Коды, памятка для специалистов, текст для информирования, вебинар, пресс-материалы — на нашей стороне.</p></div>
+      <div class="step"><div class="n">3</div><h3 style="color:#fff">Запуск и итоги</h3><p>Старт пилота, сбор анонимных метрик, совместный пресс-релиз с цифрами.</p></div>
+    </div>
+    <div style="margin-top:34px">
+      <p class="sub">Евгений Чернявский — автор PrepSay, г. Самара · <a href="https://prepsay.ru/chita/" style="color:#7FB0FF;font-weight:700;text-decoration:none">prepsay.ru/chita</a></p>
+      <a class="mailbtn" href="mailto:prepsay@gmail.com">Написать автору
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+      <p class="sub" style="font-size:14px; margin-top:18px">prepsay.ru · Самарский продукт — для Забайкальского края</p>
+    </div>
+    <div class="foot">PrepSay © 2026 · материалы пилота согласуются с департаментом</div>
+  </section>
+
+</div>
+
+<div class="dots" id="dots"></div>
+<div class="arrows">
+  <button id="prev" title="Назад">←</button>
+  <button id="next" title="Вперёд">→</button>
+</div>
+<div class="hint">стрелки ← → или колесо мыши · Ctrl+P — сохранить в PDF</div>
+
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var cur = 0;
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.title = 'Слайд ' + (i+1);
+    b.addEventListener('click', function(){ go(i); });
+    dotsBox.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+  function go(i){
+    cur = Math.max(0, Math.min(slides.length-1, i));
+    slides[cur].scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function active(){
+    var best = 0, bestD = Infinity, mid = deck.scrollTop + deck.clientHeight/2;
+    slides.forEach(function(s, i){
+      var c = s.offsetTop + s.offsetHeight/2, d = Math.abs(c - mid);
+      if (d < bestD){ bestD = d; best = i; }
+    });
+    cur = best;
+    dots.forEach(function(d, i){ d.className = i === cur ? 'on' : ''; });
+    slides.forEach(function(s, i){
+      var c = s.querySelector('.counter');
+      if (c) c.textContent = (i+1) + ' / ' + slides.length;
+    });
+  }
+  deck.addEventListener('scroll', active, {passive:true});
+  active();
+  document.getElementById('next').addEventListener('click', function(){ go(cur+1); });
+  document.getElementById('prev').addEventListener('click', function(){ go(cur-1); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); go(cur+1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(cur-1); }
+    else if (e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if (e.key === 'End'){ e.preventDefault(); go(slides.length-1); }
+  });
+})();
+</script>
+</body>
+</html>

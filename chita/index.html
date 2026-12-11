@@ -30,6 +30,7 @@
   @media(max-width:560px){.tagline{display:none}}
   .hero{padding:64px 0 54px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
   .kicker{display:inline-block;color:var(--blue);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  .kicker .flg{width:26px;height:17px;border-radius:3px;box-shadow:0 1px 3px rgba(11,37,69,.22);vertical-align:-3px;margin-right:7px}
   h1{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:780px}
   .sub{color:var(--muted);font-size:clamp(15px,1.9vw,18.5px);max-width:760px;margin-top:16px}
   .cta{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:16px 28px;font-weight:800;font-size:17px;cursor:pointer;margin-top:26px;box-shadow:0 6px 18px rgba(29,95,219,.25)}
@@ -91,7 +92,7 @@
 
 <div class="hero">
   <div class="wrap">
-    <span class="kicker">Проект для соискателей Забайкальского края</span>
+    <span class="kicker"><svg class="flg" viewBox="0 0 45 30" aria-label="Флаг Забайкальского края" role="img"><rect width="45" height="15" fill="#0B8A3E"/><rect y="15" width="45" height="15" fill="#E1262C"/><polygon points="0,0 22.5,15 0,30" fill="#F7C800"/></svg>Проект для соискателей Забайкальского края</span>
     <h1>Подготовьтесь к собеседованию — бесплатно, прямо в браузере</h1>
     <p class="sub">PrepSay — онлайн-тренажёр собеседований. Разберём резюме под конкретную вакансию и потренируем ответы вслух: виртуальные собеседники задают вопросы, а сервис подробно разбирает каждый ответ. Устанавливать ничего не нужно, работает на телефоне и компьютере.</p>
     <button class="cta" onclick="demoOpen()">Получить бесплатный код
@@ -153,7 +154,7 @@
         <li>Дальше — по инструкции на экране: кабинет → код → резюме и вакансия.</li>
       </ol>
       <p style="margin-top:12px">Занимает меньше минуты, памятка специалисту — одна страница. Поддержка участников — на стороне PrepSay.</p>
-      <a class="mail" href="mailto:prepsay@gmail.com?subject=Пилот%20PrepSay%20—%20Забайкальский%20край">Обсудить пилот: prepsay@gmail.com
+      <a class="mail" href="mailto:prepsay@gmail.com?subject=Пилот%20PrepSay%20—%20Забайкальский%20край">Обсудить пилот — написать автору
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       </a>
     </div>
@@ -161,6 +162,9 @@
       <span class="chip ok">серверы в России · 152-ФЗ</span>
       <span class="chip ok">иностранные мессенджеры не используются</span>
       <span class="chip ok">аудио не хранится</span>
+      <span class="chip blue">памятка специалисту — готова</span>
+      <span class="chip blue">пресс-повод — заготовлен</span>
+      <span class="chip blue">статистика выдач — настроена</span>
     </div>
   </div>
 </section>
@@ -172,7 +176,7 @@
       <a href="https://prepsay.ru/">Главная</a>
       <a href="https://prepsay.ru/policy.html">Политика обработки персональных данных</a>
       <a href="https://prepsay.ru/offer.html">Публичная оферта</a>
-      <a href="mailto:prepsay@gmail.com">prepsay@gmail.com</a>
+      <a href="mailto:prepsay@gmail.com">Написать автору</a>
     </div>
     <p style="margin-top:12px">© 2026 PrepSay · Самарский продукт — для соискателей Забайкальского края</p>
   </div>

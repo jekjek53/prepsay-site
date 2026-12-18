@@ -87,9 +87,11 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.015em}
 .shot-bar i{width:10px;height:10px;border-radius:50%;background:#D9E1EE}
 .hero-visual{position:relative}
 .hero-visual::before{content:"";position:absolute;inset:-40px -30px -30px 30px;background:radial-gradient(closest-side,rgba(59,123,240,.22),transparent);z-index:-1}
-.float-card{position:absolute;left:-28px;bottom:-38px;background:#fff;border-radius:16px;box-shadow:var(--sh2);border:1px solid var(--line);padding:14px 16px;display:flex;gap:12px;align-items:center;max-width:300px}
+.float-card{position:absolute;left:-28px;bottom:-38px;background:#fff;border-radius:16px;box-shadow:var(--sh2);border:1px solid var(--line);padding:14px 16px;max-width:330px}
 .float-card .ic{width:40px;height:40px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
 .float-card .ic.ring{width:48px;height:48px;background:#fff;border:1px solid var(--line);padding:0}
+.float-card .fc-q{font-size:13.5px;line-height:1.45;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.float-card .fc-a{display:flex;gap:12px;align-items:center}
 .float-card b{display:block;font-family:var(--disp);font-size:15px}
 .float-card span{font-size:13px;color:var(--muted);line-height:1.4;display:block}
 
@@ -307,8 +309,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
       <div class="hero-visual">
         <div class="shot"><div class="shot-bar"><i></i><i></i><i></i></div><video src="prepsay_demo_720.mp4" poster="prepsay_demo_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Видеообзор PrepSay: резюме под вакансию, банк тезисов и тренировка собеседования с разбором ответов" width="860" height="526"></video></div>
         <div class="float-card">
-          <div class="ic ring"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Уверенность ответа выросла с 62 до 91"><circle cx="24" cy="24" r="20" fill="none" stroke="#E3EAF5" stroke-width="5.5"/><circle cx="24" cy="24" r="20" fill="none" stroke="#1D5FDB" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="114.4 125.7" transform="rotate(-90 24 24)"/><text x="24" y="24" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="800" fill="#0B2545" font-family="Manrope,Inter,system-ui,sans-serif">91</text></svg></div>
-          <div><b>Уверенность: <s>62</s> → 91</b><span>восемь тренировок за вечер, разбор после каждого ответа</span></div>
+          <div class="fc-q">Собеседник: «Расскажите о проекте, которым вы недовольны»</div>
+          <div class="fc-a">
+            <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Уверенность ответа выросла с 62 до 91"><circle cx="32" cy="32" r="26" fill="none" stroke="#E3EAF5" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#1D5FDB" stroke-width="7" stroke-linecap="round" stroke-dasharray="148.7 163.4" transform="rotate(-90 32 32)"/><text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="#0B2545" font-family="Manrope,Inter,system-ui,sans-serif">91</text></svg>
+            <div><b>Уверенность: <s>62</s> → 91</b><span>Мгновенный разбор после каждого ответа</span></div>
+          </div>
         </div>
       </div>
     </div>

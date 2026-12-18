@@ -301,7 +301,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         </div>
         <div class="chips">
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Без подписки и автосписаний</span>
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Без регистрации: код сразу на сайте</span>
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Не придумывает опыт</span>
           <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Телефон и почта не уходят в сеть</span>
         </div>
@@ -510,7 +509,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <ul>
             <li>3 правки резюме</li>
             <li>15 минут голосовых тренировок</li>
-            <li>Без регистрации — код сразу на сайте</li>
           </ul>
           <button type="button" class="btn" style="width:100%" onclick="demoModal()">Получить пробный код</button>
         </div>
@@ -896,9 +894,10 @@ function demoModal(){
   document.getElementById('pm-label').textContent='Пробный доступ';
   document.getElementById('pm-amount').innerHTML='0 <small>\u20BD</small>';
   pmSet('pm-body',
-    '<p class="pm-note" style="margin-top:2px">7 дней: 3 правки резюме и 15 минут голосовых тренировок. Без карты и подписки — код появится сразу.</p>'+
+    '<p class="pm-note" style="margin-top:2px">7 дней: 3 правки резюме и 15 минут голосовых тренировок. Без карты и подписки. Код появится в этом окне; e-mail — только защита от спама.</p>'+
     '<input id="pm-email" class="pm-email" type="email" inputmode="email" maxlength="100" placeholder="Ваш e-mail">'+
-    '<button class="pm-btn" style="width:100%;margin-top:12px" onclick="demoRequest()">Получить код</button>');
+    '<button class="pm-btn" style="width:100%;margin-top:12px" onclick="demoRequest()">Получить код</button>'+
+    '<p class="pm-note" style="margin:8px 0 0;font-size:12px">Нажимая «Получить код», вы соглашаетесь с <a href="https://prepsay.ru/policy.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Политикой обработки персональных данных</a>.</p>');
   document.getElementById('pm-ov').style.display='flex';
 }
 function demoRequest(){

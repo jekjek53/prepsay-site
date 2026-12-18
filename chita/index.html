@@ -188,7 +188,7 @@
     <button class="x" onclick="demoClose()" aria-label="Закрыть">×</button>
     <div id="mbody">
       <h3>Пробный доступ</h3>
-      <p class="note">7 дней: 3 правки резюме и 30 минут голосовых тренировок. Без карты и подписки — код появится сразу.</p>
+      <p class="note">7 дней: 3 правки резюме и 30 минут голосовых тренировок. Без карты и подписки. Код появится в этом окне; e-mail — только защита от спама.</p>
       <input id="em" class="em" type="email" inputmode="email" maxlength="100" placeholder="Ваш e-mail">
       <button class="btn" onclick="demoReq()">Получить код</button>
     </div>
@@ -200,7 +200,7 @@ function demoOpen(){
   document.getElementById('ov').classList.add('show');
   document.getElementById('mbody').innerHTML =
     '<h3>Пробный доступ</h3>'+
-    '<p class="note">7 дней: 3 правки резюме и 30 минут голосовых тренировок. Без карты и подписки — код появится сразу.</p>'+
+    '<p class="note">7 дней: 3 правки резюме и 30 минут голосовых тренировок. Без карты и подписки. Код появится в этом окне; e-mail — только защита от спама.</p>'++<p class="note" style="font-size:12px">Нажимая «Получить код», вы соглашаетесь с <a href="https://prepsay.ru/policy.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Политикой обработки персональных данных</a>.</p>
     '<input id="em" class="em" type="email" inputmode="email" maxlength="100" placeholder="Ваш e-mail">'+
     '<button class="btn" onclick="demoReq()">Получить код</button>';
 }

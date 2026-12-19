@@ -587,7 +587,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         </div>
       </div>
       <div class="note-row">
-        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Оплата по СБП, чек приходит сразу</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Оплата: СБП и Alfa Pay, чек приходит сразу</span>
         <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Пакеты не сгорают</span>
         <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>Никаких автосписаний</span>
       </div>
@@ -817,11 +817,12 @@ function payModal(plan,amount,label){
   pmSet('pm-body',
     '<input id="pm-email" class="pm-email" type="email" inputmode="email" maxlength="100" placeholder="E-mail — на него придёт чек">'+
     '<p class="pm-note" id="pm-eman">На этот адрес придёт электронный чек самозанятого (НПД) — он обязателен.</p>'+
-    '<button class="pm-btn" style="width:100%;margin-top:12px" onclick="payProceed()">Продолжить — СБП-QR</button>'+
+    '<button class="pm-btn" style="width:100%;margin-top:12px" onclick="payProceed(\'sbp\')">Продолжить — СБП-QR</button>'+
+    '<button class="pm-btn2" onclick="payProceed(\'alfa\')">Alfa Pay — подтвердить в приложении Альфы</button>'+
     '<button class="pm-btn2" onclick="pmAlt()">'+TBSHIELD+'<span>Оплатить переводом в Т\u2011Банк</span></button>');
   document.getElementById('pm-ov').style.display='flex';
 }
-function payProceed(){
+function payProceed(pmMethod){
   var em=document.getElementById('pm-email').value.trim();
   if(!/^\S+@\S+\.\S+$/.test(em)){
     document.getElementById('pm-email').style.borderColor='#d33';
@@ -831,11 +832,13 @@ function payProceed(){
     return;
   }
   pmEmail=em;
+  pmMethod=(pmMethod==='alfa')?'alfa':'sbp';
   pmSet('pm-body','<div class="pm-status"><span class="dot"></span>Создаём платёж…</div>');
-  fetch('https://app.prepsay.ru/api/yookassa/pay?plan='+encodeURIComponent(pmPlan)+'&sbp=1&format=json&email='+encodeURIComponent(pmEmail))
+  fetch('https://app.prepsay.ru/api/yookassa/pay?plan='+encodeURIComponent(pmPlan)+(pmMethod==='alfa'?'&method=alfa':'&sbp=1')+'&format=json&email='+encodeURIComponent(pmEmail))
     .then(function(r){return r.json().then(function(d){return {s:r.status,d:d};});})
     .then(function(x){
       if(!x.s||x.s>=300||!x.d.ok){ throw new Error((x.d&&x.d.detail)||('HTTP '+x.s)); }
+      if(pmMethod==='alfa'){ location.href=x.d.link; return; }
       pmRef=x.d.yk;
       pmSet('pm-body',
         '<div class="pm-qrwrap"><img src="https://app.prepsay.ru'+x.d.qr+'" alt="QR для оплаты СБП" width="224" height="224"></div>'+

@@ -139,9 +139,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
 <button type="button" class="pbtn" onclick="event.stopPropagation();vipModal()">Оставить e-mail — обсудить задачу</button>
 </div>
 </div>
-<p class="fine" style="margin:10px 0 8px">Нажмите на пакет — откроется окно с QR: приложение банка откроется уже с этой суммой; после оплаты код доступа появится в том же окне. Оплата по СБП проходит в вашем банковском приложении — PrepSay не запрашивает и не хранит данные карт, чек НПД придёт на указанную почту.</p>
+<p class="fine" style="margin:10px 0 8px">Нажмите на пакет — откроется окно оплаты: оставьте e-mail и выберите способ. СБП-QR оплачивается по коду в приложении банка, Alfa Pay — подтверждением платежа в приложении Альфы. Код доступа появится в том же окне сразу после оплаты, ждать проверки не нужно. Оплата проходит в вашем банковском приложении — PrepSay не запрашивает и не хранит данные карт, чек НПД придёт на указанную почту.</p>
 <p class="small muted" style="margin:4px 0 14px">Нужна другая сумма — дозакупка, командный пакет, предоплата VIP после разговора: напишите на <a href="mailto:prepsay@gmail.com">prepsay@gmail.com</a> — согласуем сумму и пришлю персональную оплату СБП.</p>
-<p class="fine">Ожидаем подтверждения: после оплаты нажмите в окне оплаты «Я оплатил» и оставьте e-mail — я проверю зачисление, и код появится в том же окне. VIP стартует после короткого разговора с автором.</p>
+<p class="fine">СБП-QR и Alfa Pay подтверждают платёж автоматически — ручная проверка не нужна. Для резервного перевода в Т‑Банк: после кнопки «Я оплатил» код придёт после проверки перевода (обычно в рабочее время до часа). VIP стартует после короткого разговора с автором.</p>
 
 <h2>Реквизиты для оплаты (если удобнее перевести вручную)</h2>
 <p>Получатель: <b>Чернявский Евгений Евгеньевич</b> (самозанятый, ИНН 631221761402)<br>
@@ -243,11 +243,12 @@ function payModal(plan,amount,label){
   pmSet('pm-body',
     '<input id="pm-email" class="pm-email" type="email" inputmode="email" maxlength="100" placeholder="E-mail — на него придёт чек">'+
     '<p class="pm-note" id="pm-eman">На этот адрес придёт электронный чек самозанятого (НПД) — он обязателен.</p>'+
-    '<button class="pm-btn" style="width:100%;margin-top:12px" onclick="payProceed()">Продолжить — СБП-QR</button>'+
+    '<button class="pm-btn" style="width:100%;margin-top:12px" onclick="payProceed(\'sbp\')">Продолжить — СБП-QR</button>'+
+    '<button class="pm-btn2" onclick="payProceed(\'alfa\')">Alfa Pay — подтвердить в приложении Альфы</button>'+
     '<button class="pm-btn2" onclick="pmAlt()">'+TBSHIELD+'<span>Оплатить переводом в Т\u2011Банк</span></button>');
   document.getElementById('pm-ov').style.display='flex';
 }
-function payProceed(){
+function payProceed(pmMethod){
   var em=document.getElementById('pm-email').value.trim();
   if(!/^\S+@\S+\.\S+$/.test(em)){
     document.getElementById('pm-email').style.borderColor='#d33';
@@ -257,11 +258,13 @@ function payProceed(){
     return;
   }
   pmEmail=em;
+  pmMethod=(pmMethod==='alfa')?'alfa':'sbp';
   pmSet('pm-body','<div class="pm-status"><span class="dot"></span>Создаём платёж…</div>');
-  fetch('https://app.prepsay.ru/api/yookassa/pay?plan='+encodeURIComponent(pmPlan)+'&sbp=1&format=json&email='+encodeURIComponent(pmEmail))
+  fetch('https://app.prepsay.ru/api/yookassa/pay?plan='+encodeURIComponent(pmPlan)+(pmMethod==='alfa'?'&method=alfa':'&sbp=1')+'&format=json&email='+encodeURIComponent(pmEmail))
     .then(function(r){return r.json().then(function(d){return {s:r.status,d:d};});})
     .then(function(x){
       if(!x.s||x.s>=300||!x.d.ok){ throw new Error((x.d&&x.d.detail)||('HTTP '+x.s)); }
+      if(pmMethod==='alfa'){ location.href=x.d.link; return; }
       pmRef=x.d.yk;
       pmSet('pm-body',
         '<div class="pm-qrwrap"><img src="https://app.prepsay.ru'+x.d.qr+'" alt="QR для оплаты СБП" width="224" height="224"></div>'+

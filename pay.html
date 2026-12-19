@@ -245,6 +245,7 @@ function payModal(plan,amount,label){
     '<p class="pm-note" id="pm-eman">На этот адрес придёт электронный чек самозанятого (НПД) — он обязателен.</p>'+
     '<button class="pm-btn" style="width:100%;margin-top:12px" onclick="payProceed(\'sbp\')">Продолжить — СБП-QR</button>'+
     '<button class="pm-btn2" onclick="payProceed(\'alfa\')">Alfa Pay — подтвердить в приложении Альфы</button>'+
+    '<p class="pm-note" style="margin-top:8px">Страница Альфы пишет «установите сертификаты Минцифры»? Это браузер без русских корневых сертификатов (Chrome/Edge их убрали): <a href="https://gosuslugi.ru/crt" target="_blank" rel="noopener">установите сертификаты</a> или откройте страницу в Яндекс Браузере. Проще всего — оплатить через СБП: он работает в любом банке.</p>'+
     '<button class="pm-btn2" onclick="pmAlt()">'+TBSHIELD+'<span>Оплатить переводом в Т\u2011Банк</span></button>');
   document.getElementById('pm-ov').style.display='flex';
 }
